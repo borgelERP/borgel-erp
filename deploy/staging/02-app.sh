@@ -1,20 +1,22 @@
 #!/usr/bin/env bash
 # Borgel ERP staging, step 2 of 2: bench, ERPNext v16, borgel_erp, site, tests, demo data, nginx.
 # Requires step 1 and the deploy key added to the GitHub repository.
-# Usage (root): SITE=<fqdn> bash 02-app.sh
+# Usage (root): SITE=<fqdn> [APP_SRC=<git url or path>] bash 02-app.sh
 set -euo pipefail
 exec > >(tee -a /var/log/borgel-staging-02.log) 2>&1
 SITE="${SITE:?set SITE to the staging host name}"
+# APP_SRC: git URL (default, needs the deploy key) or a local git checkout of borgel-erp
+APP_SRC="${APP_SRC:-git@github.com:borgelERP/borgel-erp.git}"
 . /root/borgel-staging-secrets
 
-sudo -u frappe -H env SITE="$SITE" DB_ROOT_PASSWORD="$DB_ROOT_PASSWORD" ADMIN_PASSWORD="$ADMIN_PASSWORD" bash -lc '
+sudo -u frappe -H env SITE="$SITE" APP_SRC="$APP_SRC" DB_ROOT_PASSWORD="$DB_ROOT_PASSWORD" ADMIN_PASSWORD="$ADMIN_PASSWORD" bash -lc '
 	set -euo pipefail
 	export PATH=/opt/node24/bin:$HOME/.local/bin:$PATH
 	cd ~
 	[ -d frappe-bench ] || bench init --frappe-branch version-16 --python "$(uv python find 3.14)" frappe-bench
 	cd frappe-bench
 	[ -d apps/erpnext ] || bench get-app --branch version-16 https://github.com/frappe/erpnext
-	[ -d apps/borgel_erp ] || bench get-app --branch main git@github.com:borgelERP/borgel-erp.git
+	[ -d apps/borgel_erp ] || bench get-app --branch main "$APP_SRC"
 	if [ ! -d "sites/$SITE" ]; then
 		bench new-site "$SITE" --db-root-password "$DB_ROOT_PASSWORD" --admin-password "$ADMIN_PASSWORD" --install-app erpnext
 		bench --site "$SITE" execute frappe.desk.page.setup_wizard.setup_wizard.setup_complete --kwargs "{\"args\": {\"language\": \"Deutsch\", \"country\": \"Germany\", \"timezone\": \"Europe/Berlin\", \"currency\": \"EUR\", \"full_name\": \"Staging Admin\", \"email\": \"staging-admin@example.com\", \"password\": \"$ADMIN_PASSWORD\", \"company_name\": \"Borgel Staging GmbH\", \"company_abbr\": \"BST\", \"chart_of_accounts\": \"Standard\", \"fy_start_date\": \"2026-01-01\", \"fy_end_date\": \"2026-12-31\", \"setup_demo\": 0}}"
