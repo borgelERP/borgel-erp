@@ -37,24 +37,37 @@ class TestCalculation(IntegrationTestCase):
 		install()
 
 	def test_cost_groups_installed_with_cost_types(self):
-		self.assertEqual(len(COST_GROUPS), 30)
+		self.assertEqual(len(COST_GROUPS), 31)
 		counts = {}
 		for no, cost_type, *_ in COST_GROUPS:
 			self.assertEqual(frappe.db.get_value("Borgel Cost Group", no, "cost_type"), cost_type)
 			counts[cost_type] = counts.get(cost_type, 0) + 1
 		self.assertEqual(
-			counts, {"Labour": 4, "Subcontracting": 9, "Material": 12, "Equipment": 4, "Other": 1}
+			counts, {"Labour": 4, "Subcontracting": 10, "Material": 12, "Equipment": 4, "Other": 1}
 		)
 		install()  # idempotent
-		self.assertEqual(frappe.db.count("Borgel Cost Group", {"cost_group_no": ("in", [c[0] for c in COST_GROUPS])}), 30)
+		self.assertEqual(frappe.db.count("Borgel Cost Group", {"cost_group_no": ("in", [c[0] for c in COST_GROUPS])}), 31)
+
+	def test_legacy_numbers_merge_into_moss_accounts(self):
+		# a site from the first Phase 2 build still has "05"; its links must follow to 3205
+		frappe.get_doc({"doctype": "Borgel Cost Group", "cost_group_no": "05", "cost_type": "Subcontracting",
+		                "title_de": "Montage", "title_en": "Installation"}).insert()
+		calc = _calc([{"oz": "1", "short_text": "Alt", "qty": 1, "uom": "Nos", "key": "l"}],
+		             costs=[{"pos_id": "l", "cost_group": "05", "qty": 1, "rate": 10}])
+		calc.insert()
+		install()
+		self.assertFalse(frappe.db.exists("Borgel Cost Group", "05"))
+		calc.reload()
+		self.assertEqual(calc.costs[0].cost_group, "3205")
+		self.assertEqual(calc.positions[0].main_cost_group, "3205")
 
 	def test_unit_price_from_cost_lines_and_surcharge(self):
 		# Plancraft rule: 43.60 cost with 25 % surcharge gives 54.50
 		doc = _calc(
 			[{"oz": "5", "short_text": "Dach", "row_type": "Group"},
 			 {"oz": "5.1", "short_text": "Trapezprofil", "qty": 10, "uom": "Nos", "key": "p1"}],
-			costs=[{"pos_id": "p1", "cost_group": "06", "qty": 1, "rate": 30},
-			       {"pos_id": "p1", "cost_group": "14", "qty": 1, "rate": 13.6}],
+			costs=[{"pos_id": "p1", "cost_group": "3206", "qty": 1, "rate": 30},
+			       {"pos_id": "p1", "cost_group": "3214", "qty": 1, "rate": 13.6}],
 			surcharge_material=25,
 		)
 		doc.insert()
@@ -62,7 +75,7 @@ class TestCalculation(IntegrationTestCase):
 		self.assertEqual(pos.unit_cost, 43.6)
 		self.assertEqual(pos.unit_price, 54.5)
 		self.assertEqual(pos.amount, 545)
-		self.assertEqual(pos.main_cost_group, "06")
+		self.assertEqual(pos.main_cost_group, "3206")
 		self.assertEqual(doc.positions[0].amount, 545)  # group sum
 		self.assertEqual(doc.total_material, 436)
 		self.assertEqual(doc.net_total, 545)
@@ -73,8 +86,8 @@ class TestCalculation(IntegrationTestCase):
 	def test_surcharge_per_cost_type_and_total_mode(self):
 		doc = _calc(
 			[{"oz": "1", "short_text": "Montage pauschal", "qty": 4, "uom": "Nos", "price_mode": "Total", "key": "t"}],
-			costs=[{"pos_id": "t", "cost_group": "05", "qty": 1, "rate": 1000},   # subcontracting +10 %
-			       {"pos_id": "t", "cost_group": "18", "qty": 2, "rate": 500}],   # equipment +0 %
+			costs=[{"pos_id": "t", "cost_group": "3205", "qty": 1, "rate": 1000},   # subcontracting +10 %
+			       {"pos_id": "t", "cost_group": "3218", "qty": 2, "rate": 500}],   # equipment +0 %
 			surcharge_subcontracting=10,
 			surcharge_equipment=0,
 		)
@@ -88,7 +101,7 @@ class TestCalculation(IntegrationTestCase):
 	def test_measurement_sets_quantity(self):
 		doc = _calc(
 			[{"oz": "1", "short_text": "Wand", "qty": 1, "uom": "Nos", "key": "m"}],
-			costs=[{"pos_id": "m", "cost_group": "08", "qty": 1, "rate": 10}],
+			costs=[{"pos_id": "m", "cost_group": "3208", "qty": 1, "rate": 10}],
 			measurements=[{"pos_id": "m", "description": "Achse A", "formula": "2*(12,5+3)"},
 			              {"pos_id": "m", "description": "Abzug Tor", "formula": "-4x2"}],
 		)
@@ -108,7 +121,7 @@ class TestCalculation(IntegrationTestCase):
 		doc = _calc([{"oz": "1", "short_text": "A"}, {"oz": "1", "short_text": "B"}])
 		self.assertRaises(frappe.ValidationError, doc.insert)
 		doc = _calc([{"oz": "1", "short_text": "A", "key": "a"}],
-		            costs=[{"pos_id": "zzz", "cost_group": "06", "rate": 1}])
+		            costs=[{"pos_id": "zzz", "cost_group": "3206", "rate": 1}])
 		self.assertRaises(frappe.ValidationError, doc.insert)
 
 	def test_quotation_from_calculation(self):
@@ -118,7 +131,7 @@ class TestCalculation(IntegrationTestCase):
 			 {"oz": "2.1", "short_text": "Sandwich", "long_text": "Sandwichelement 120 mm", "qty": 100,
 			  "uom": "Nos", "key": "s"},
 			 {"oz": "2.2", "short_text": "Kantteil", "qty": 10, "uom": "Nos", "key": "k"}],
-			costs=[{"pos_id": "s", "cost_group": "09", "rate": 40}, {"pos_id": "k", "cost_group": "13", "rate": 8}],
+			costs=[{"pos_id": "s", "cost_group": "3209", "rate": 40}, {"pos_id": "k", "cost_group": "3213", "rate": 8}],
 			customer=customer, surcharge_material=25,
 		)
 		doc.insert()
@@ -132,7 +145,7 @@ class TestCalculation(IntegrationTestCase):
 		self.assertEqual(q.items[0].description, "Sandwichelement 120 mm")
 		self.assertEqual(q.items[0].rate, 50)
 		self.assertEqual(q.items[0].borgel_lv_group, "2 Wand")
-		self.assertEqual(q.items[0].borgel_cost_group, "09")
+		self.assertEqual(q.items[0].borgel_cost_group, "3209")
 		self.assertEqual(q.net_total, doc.net_total)
 		self.assertEqual(frappe.db.get_value("Borgel Calculation", doc.name, "status"), "Quoted")
 
@@ -144,7 +157,7 @@ class TestCalculation(IntegrationTestCase):
 		def order(addendum_of=None):
 			calc = _calc(
 				[{"oz": "1", "short_text": "Leistung", "qty": 1, "uom": "Nos", "key": "x"}],
-				costs=[{"pos_id": "x", "cost_group": "05", "rate": 100}],
+				costs=[{"pos_id": "x", "cost_group": "3205", "rate": 100}],
 				customer=customer,
 				is_addendum=1 if addendum_of else 0,
 				main_order=addendum_of,

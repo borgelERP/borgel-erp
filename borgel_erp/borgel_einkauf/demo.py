@@ -35,10 +35,10 @@ def create():
 		"facade": _supplier("Fassadenelemente Ost GmbH", "de"),
 	}
 	cg = {
-		"roof": _cost_group("06", "Dach Trapezprofile", "Roof trapezoidal sheets", "Material", [sup["roof_a"], sup["roof_b"]]),
-		"insul": _cost_group("12", "Wärmedämmung", "Thermal insulation", "Material", [sup["insul"], sup["insul_b"]]),
-		"crane": _cost_group("18", "Krane", "Cranes", "Equipment", [sup["crane"]]),
-		"facade": _cost_group("09", "Wand Sandwichprofile", "Wall sandwich panels", "Material", [sup["facade"]]),
+		"roof": _cost_group("3206", "Dach Trapezprofile", "Roof trapezoidal sheets", "Material", [sup["roof_a"], sup["roof_b"]]),
+		"insul": _cost_group("3212", "Wärmedämmung", "Thermal insulation", "Material", [sup["insul"], sup["insul_b"]]),
+		"crane": _cost_group("3218", "Krane", "Cranes", "Equipment", [sup["crane"]]),
+		"facade": _cost_group("3209", "Wand Sandwichprofile", "Wall sandwich panels", "Material", [sup["facade"]]),
 	}
 	_retire_old_demo_groups(cg)
 	_rename_day_uom()
@@ -82,7 +82,7 @@ def create():
 	return results
 
 
-OLD_DEMO_GROUPS = {"3228": "roof", "3229": "insul", "3240": "crane", "3231": "facade"}
+OLD_DEMO_GROUPS = {"3240": "crane"}  # 3228/3229/3231 are real cost groups now (Moss accounts)
 
 
 def _rename_day_uom():
@@ -92,7 +92,7 @@ def _rename_day_uom():
 
 
 def _retire_old_demo_groups(cg):
-	"""Phase 1 demo used numbers 3228-3240; move its items to the 30-group grid and disable the old groups."""
+	"""Phase 1 demo used 3240 for cranes; move its items to 3218 and disable it."""
 	for old, key in OLD_DEMO_GROUPS.items():
 		if not frappe.db.exists("Borgel Cost Group", old):
 			continue
@@ -134,18 +134,18 @@ def _calculation_demo(company, customer, main_order, items):
 		[
 			("1", "Dach", None, None, None, None, [], []),
 			("1.1", "Trapezblech 135/310, 0,88 mm, verlegen", 0, "m²", "Unit", items["trapez"],
-				[("06", 27.80, "Trapezblech"), ("14", 2.10, "Setzbolzen"), ("05", 9.50, "Montagekolonne")],
+				[("3206", 27.80, "Trapezblech"), ("3214", 2.10, "Setzbolzen"), ("3205", 9.50, "Montagekolonne")],
 				[("Halle 1", "60*35"), ("Halle 2", "60*35")]),
 			("1.2", "Mineralwolle WLG 035, 200 mm", 4200, "m²", "Unit", items["mw"],
-				[("12", 14.95, "Dämmung"), ("05", 3.20, "Verlegen")], []),
+				[("3212", 14.95, "Dämmung"), ("3205", 3.20, "Verlegen")], []),
 			("2", "Wand", None, None, None, None, [], []),
 			("2.1", "Sandwichelement Wand 120 mm, RAL 9006", 0, "m²", "Unit", items["sandwich"],
-				[("09", 49.30, "Element"), ("13", 4.20, "Kantteile anteilig"), ("05", 11.00, "Montage")],
+				[("3209", 49.30, "Element"), ("3213", 4.20, "Kantteile anteilig"), ("3205", 11.00, "Montage")],
 				[("Längsseiten", "2*60*12"), ("Giebel", "2*35*12"), ("Abzug Tore", "-4*(5*5)")]),
-			("2.2", "Mobilkran 60 t inkl. Bediener", 6, "Tage", "Unit", items["kran"], [("18", 1450, "Kran")], []),
+			("2.2", "Mobilkran 60 t inkl. Bediener", 6, "Tage", "Unit", items["kran"], [("3218", 1450, "Kran")], []),
 			("3", "Baustelle und Planung", None, None, None, None, [], []),
 			("3.1", "Baustelleneinrichtung, Projektleitung und Werkplanung", 1, "psch", "Total", None,
-				[("17", 4500, "Container, Strom, Zaun"), ("02", 6000, "Projektleitung"), ("04", 3500, "Werkplanung")], []),
+				[("3217", 4500, "Container, Strom, Zaun"), ("3202", 6000, "Projektleitung"), ("3204", 3500, "Werkplanung")], []),
 		],
 	)
 	quotation = make_quotation(main.name)
@@ -155,7 +155,7 @@ def _calculation_demo(company, customer, main_order, items):
 		[
 			("N1", "Nachtrag Dachlicht", None, None, None, None, [], []),
 			("N1.1", "Lichtkuppel 1,2 x 2,4 m inkl. Aufsetzkranz", 8, "Stk", "Unit", None,
-				[("23", 1850, "Lichtkuppel"), ("05", 240, "Einbau")], []),
+				[("3223", 1850, "Lichtkuppel"), ("3205", 240, "Einbau")], []),
 		],
 		is_addendum=1, main_order=main_order,
 	)

@@ -6,6 +6,7 @@ frappe.ui.form.on("Borgel Calculation", {
 		frm.set_query("main_order", () => ({
 			filters: { docstatus: 1, customer: frm.doc.customer, borgel_is_addendum: 0 },
 		}));
+		hide_group_prices();
 	},
 
 	refresh(frm) {
@@ -75,7 +76,8 @@ const borgel_calc = {
 
 	title(group) {
 		const en = (frappe.boot.lang || "de").startsWith("en");
-		return (en && group.title_en) || group.title_de;
+		// number first: it is the Moss/DATEV account the actual costs are booked to
+		return `${group.name} ${(en && group.title_en) || group.title_de}`;
 	},
 
 	cost_dialog(frm, position) {
@@ -200,3 +202,16 @@ const borgel_calc = {
 		dialog.show();
 	},
 };
+
+// Group rows carry only a sum: show their unit price and unit cost empty instead of 0,00.
+function hide_group_prices() {
+	["unit_price", "unit_cost"].forEach((fieldname) => {
+		// frappe.format looks up the formatter on the doctype's meta docfield
+		const df = frappe.meta.get_docfield("Borgel Calculation Position", fieldname);
+		if (!df) return;
+		df.formatter = (value, field, options, doc) =>
+			doc && doc.row_type === "Group"
+				? ""
+				: frappe.form.formatters.Currency(value, field, options, doc);
+	});
+}
