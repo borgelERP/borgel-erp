@@ -1,0 +1,381 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "customer",
+  "customer_name",
+  "language",
+  "column_break_1",
+  "company",
+  "transaction_date",
+  "currency",
+  "project",
+  "status",
+  "quotation",
+  "section_addendum",
+  "is_addendum",
+  "main_order",
+  "column_break_a",
+  "addendum_no",
+  "section_surcharges",
+  "surcharge_material",
+  "surcharge_labour",
+  "surcharge_equipment",
+  "column_break_s",
+  "surcharge_subcontracting",
+  "surcharge_other",
+  "section_positions",
+  "positions",
+  "section_totals",
+  "total_material",
+  "total_labour",
+  "total_equipment",
+  "column_break_t1",
+  "total_subcontracting",
+  "total_other",
+  "column_break_t2",
+  "total_cost",
+  "total_surcharge",
+  "net_total",
+  "margin_percent",
+  "section_costs",
+  "costs",
+  "section_measurement",
+  "measurements"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "fetch_from": "customer.customer_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Link",
+   "label": "Document Language",
+   "options": "Language"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "remember_last_selected_value": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "transaction_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "fetch_from": "company.default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nQuoted\nOrdered",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "quotation",
+   "fieldtype": "Link",
+   "label": "Quotation",
+   "options": "Quotation",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_addendum",
+   "fieldtype": "Section Break",
+   "label": "Addendum",
+   "collapsible": 1,
+   "collapsible_depends_on": "is_addendum"
+  },
+  {
+   "fieldname": "is_addendum",
+   "fieldtype": "Check",
+   "label": "Is Addendum"
+  },
+  {
+   "fieldname": "main_order",
+   "fieldtype": "Link",
+   "label": "Main Order",
+   "options": "Sales Order",
+   "depends_on": "is_addendum",
+   "mandatory_depends_on": "is_addendum"
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "addendum_no",
+   "fieldtype": "Int",
+   "label": "Addendum No.",
+   "read_only": 1,
+   "depends_on": "is_addendum",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_surcharges",
+   "fieldtype": "Section Break",
+   "label": "Surcharges",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "surcharge_material",
+   "fieldtype": "Percent",
+   "label": "Material Surcharge (%)"
+  },
+  {
+   "fieldname": "surcharge_labour",
+   "fieldtype": "Percent",
+   "label": "Labour Surcharge (%)"
+  },
+  {
+   "fieldname": "surcharge_equipment",
+   "fieldtype": "Percent",
+   "label": "Equipment Surcharge (%)"
+  },
+  {
+   "fieldname": "column_break_s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "surcharge_subcontracting",
+   "fieldtype": "Percent",
+   "label": "Subcontracting Surcharge (%)"
+  },
+  {
+   "fieldname": "surcharge_other",
+   "fieldtype": "Percent",
+   "label": "Other Surcharge (%)"
+  },
+  {
+   "fieldname": "section_positions",
+   "fieldtype": "Section Break",
+   "label": "Bill of Quantities"
+  },
+  {
+   "fieldname": "positions",
+   "fieldtype": "Table",
+   "label": "Positions",
+   "options": "Borgel Calculation Position"
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_material",
+   "fieldtype": "Currency",
+   "label": "Material",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "total_labour",
+   "fieldtype": "Currency",
+   "label": "Labour",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "total_equipment",
+   "fieldtype": "Currency",
+   "label": "Equipment",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_t1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_subcontracting",
+   "fieldtype": "Currency",
+   "label": "Subcontracting",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "total_other",
+   "fieldtype": "Currency",
+   "label": "Other",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_t2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total Cost",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "total_surcharge",
+   "fieldtype": "Currency",
+   "label": "Total Surcharge",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Currency",
+   "label": "Net Total",
+   "read_only": 1,
+   "options": "currency",
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "margin_percent",
+   "fieldtype": "Percent",
+   "label": "Margin on Sales (%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_costs",
+   "fieldtype": "Section Break",
+   "label": "Cost Lines",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "costs",
+   "fieldtype": "Table",
+   "label": "Cost Lines",
+   "options": "Borgel Calculation Cost"
+  },
+  {
+   "fieldname": "section_measurement",
+   "fieldtype": "Section Break",
+   "label": "Measurement",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "measurements",
+   "fieldtype": "Table",
+   "label": "Measurement Lines",
+   "options": "Borgel Measurement Line"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borgel Kalkulation",
+ "name": "Borgel Calculation",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "KALK-.YYYY.-.####",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,customer_name,status",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Purchase Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Purchase User",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ]
+}

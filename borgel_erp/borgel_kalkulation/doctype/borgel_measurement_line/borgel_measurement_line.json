@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "position_oz",
+  "description",
+  "formula",
+  "result",
+  "pos_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "position_oz",
+   "fieldtype": "Data",
+   "label": "Position No. (OZ)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Description",
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "formula",
+   "fieldtype": "Data",
+   "label": "Formula",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "Numbers with + - * / and brackets, e.g. 2*(12,5+3)"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Float",
+   "label": "Result",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "pos_id",
+   "fieldtype": "Data",
+   "label": "Position Key",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borgel Kalkulation",
+ "name": "Borgel Measurement Line",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Borgel ERP VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 10:04+0000\n"
+"POT-Creation-Date: 2026-12-14 11:58+0000\n"
 "PO-Revision-Date: 2026-12-14 10:02+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -23,18 +23,85 @@ msgstr ""
 msgid "<span class=\"h4\"><b>Purchasing from Customer Orders</b></span>"
 msgstr "<span class=\"h4\"><b>Einkauf aus Kundenauftrag</b></span>"
 
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:28
+msgid "Add groups and positions. Open a position to enter cost lines and measurement."
+msgstr "Lege Gruppen und Positionen an. Öffne eine Position, um Kostenzeilen und Aufmaß zu erfassen."
+
+#. Label of the section_addendum (Section Break) field in DocType 'Borgel
+#. Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:135
+msgid "Addendum"
+msgstr "Nachtrag"
+
+#. Label of the addendum_no (Int) field in DocType 'Borgel Calculation'
+#. Label of the borgel_addendum_no (Int) field in DocType 'Quotation'
+#. Label of the borgel_addendum_no (Int) field in DocType 'Sales Order'
+#. Label of the borgel_addendum_no (Int) field in DocType 'Sales Invoice'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:159
+#: borgel_erp/fixtures/custom_field.json:228
+msgid "Addendum No."
+msgstr "Nachtrags-Nr."
+
 #: borgel_erp/public/js/doctype/sales_order.js:51
 msgid "Already requested"
 msgstr "Bereits angefragt"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:24
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:47
+#. Label of the amount (Currency) field in DocType 'Borgel Calculation Cost'
+#. Label of the amount (Currency) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:78
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:83
+msgid "Amount"
+msgstr "Betrag"
+
+#: borgel_erp/borgel_erp/numbering.py:51
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.py:63
+msgid "An addendum needs the main order it belongs to."
+msgstr "Ein Nachtrag braucht den Hauptauftrag, zu dem er gehört."
+
+#: borgel_erp/borgel_erp/numbering.py:53
+msgid "An order cannot be an addendum to itself."
+msgstr "Ein Auftrag kann kein Nachtrag zu sich selbst sein."
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:131
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:180
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:27
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:50
 msgid "Award"
 msgstr "Beauftragen"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:30
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:29
 msgid "Best Price"
 msgstr "Bestpreis"
+
+#. Label of the section_positions (Section Break) field in DocType 'Borgel
+#. Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:202
+msgid "Bill of Quantities"
+msgstr "Leistungsverzeichnis"
+
+#. Name of a DocType
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:316
+msgid "Borgel Calculation"
+msgstr "Borgel Kalkulation"
+
+#. Name of a DocType
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:102
+msgid "Borgel Calculation Cost"
+msgstr "Borgel Kalkulation Kostenzeile"
+
+#. Name of a DocType
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:173
+msgid "Borgel Calculation Position"
+msgstr "Borgel Kalkulation Position"
+
+#. Name of a DocType
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:69
+msgid "Borgel Calculation Settings"
+msgstr "Borgel Kalkulation Einstellungen"
 
 #. Name of a DocType
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:87
@@ -51,13 +118,43 @@ msgstr "Borgel Kostengruppe Lieferant"
 msgid "Borgel Einkauf"
 msgstr "Borgel Einkauf"
 
+#. Name of a DocType
+#: borgel_erp/borgel_kalkulation/doctype/borgel_measurement_line/borgel_measurement_line.json:58
+msgid "Borgel Measurement Line"
+msgstr "Borgel Aufmaßzeile"
+
 #. Name of a report
 #: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.json:22
 msgid "Borgel Price Comparison"
 msgstr "Borgel Preisspiegel"
 
+#. Label of the section_calc (Section Break) field in DocType 'Borgel
+#. Calculation Position'
+#. Label of the borgel_calculation (Link) field in DocType 'Quotation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:115
+#: borgel_erp/fixtures/custom_field.json:36
+msgid "Calculation"
+msgstr "Kalkulation"
+
+#. Label of the borgel_calculation_no (Data) field in DocType 'Quotation'
+#. Label of the borgel_calculation_no (Data) field in DocType 'Sales Order'
+#. Label of the borgel_calculation_no (Data) field in DocType 'Project'
+#: borgel_erp/fixtures/custom_field.json:2212
+msgid "Calculation No."
+msgstr "Kalkulationsnummer"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.py:182
+msgid "Choose a customer before creating the quotation."
+msgstr "Wähle einen Kunden, bevor du das Angebot erstellst."
+
+#. Label of the company (Link) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:87
+msgid "Company"
+msgstr "Gesellschaft"
+
 #. Label of a Link in the Borgel Einkauf Workspace
 #. Label of a shortcut in the Borgel Einkauf Workspace
+#. Label of the cost_group (Link) field in DocType 'Borgel Calculation Cost'
 #. Label of the borgel_cost_group (Link) field in DocType 'Quotation Item'
 #. Label of the borgel_cost_group (Link) field in DocType 'Material Request
 #. Item'
@@ -70,7 +167,9 @@ msgstr "Borgel Preisspiegel"
 #. Label of the borgel_cost_group (Link) field in DocType 'Item'
 #: borgel_erp/borgel_einkauf/test_purchasing.py:156
 #: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:28
-#: borgel_erp/fixtures/custom_field.json:292
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:122
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:30
+#: borgel_erp/fixtures/custom_field.json:1188
 #: borgel_erp/public/js/doctype/sales_order.js:50
 msgid "Cost Group"
 msgstr "Kostengruppe"
@@ -80,17 +179,33 @@ msgstr "Kostengruppe"
 msgid "Cost Group No."
 msgstr "Kostengruppen-Nr."
 
+#. Label of the section_costs (Section Break) field in DocType 'Borgel
+#. Calculation'
+#. Label of the costs (Table) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:290
+msgid "Cost Lines"
+msgstr "Kostenzeilen"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:102
+#, python-brace-format
+msgid "Cost Lines for {0}"
+msgstr "Kostenzeilen für {0}"
+
 #. Label of the cost_type (Select) field in DocType 'Borgel Cost Group'
+#. Label of the cost_type (Select) field in DocType 'Borgel Calculation Cost'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:36
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:123
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:39
 msgid "Cost Type"
 msgstr "Kostenart"
 
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:23
 #: borgel_erp/public/js/doctype/sales_order.js:8
 #: borgel_erp/public/js/doctype/sales_order.js:56
 msgid "Create"
 msgstr "Erstellen"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:62
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:65
 msgid "Create Purchase Order"
 msgstr "Bestellung erstellen"
 
@@ -103,9 +218,28 @@ msgstr "Anfragen erstellen"
 msgid "Created from customer order {0}."
 msgstr "Erstellt aus Kundenauftrag {0}."
 
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:20
+msgid "Creating quotation"
+msgstr "Angebot wird erstellt"
+
 #: borgel_erp/public/js/doctype/sales_order.js:72
 msgid "Creating requests for quotation"
 msgstr "Anfragen werden erstellt"
+
+#. Label of the currency (Link) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:103
+msgid "Currency"
+msgstr "Währung"
+
+#. Label of the customer (Link) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:60
+msgid "Customer"
+msgstr "Kunde"
+
+#. Label of the customer_name (Data) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:68
+msgid "Customer Name"
+msgstr "Kundenname"
 
 #. Label of a shortcut in the Borgel Einkauf Workspace
 #. Label of the borgel_sales_order (Link) field in DocType 'Material Request
@@ -116,7 +250,7 @@ msgstr "Anfragen werden erstellt"
 #. Quotation'
 #. Label of the borgel_sales_order (Link) field in DocType 'Purchase Order
 #: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:80
-#: borgel_erp/fixtures/custom_field.json:612
+#: borgel_erp/fixtures/custom_field.json:1508
 msgid "Customer Order"
 msgstr "Kundenauftrag"
 
@@ -127,7 +261,7 @@ msgstr "Kundenauftrag"
 #. Label of the borgel_sales_order_item (Data) field in DocType 'Supplier
 #. Label of the borgel_sales_order_item (Data) field in DocType 'Purchase Order
 #. Item'
-#: borgel_erp/fixtures/custom_field.json:996
+#: borgel_erp/fixtures/custom_field.json:1892
 msgid "Customer Order Item"
 msgstr "Kundenauftragsposition"
 
@@ -136,51 +270,222 @@ msgstr "Kundenauftragsposition"
 msgid "Customer order {0} must be submitted first."
 msgstr "Kundenauftrag {0} muss zuerst gebucht werden."
 
+#. Label of the transaction_date (Date) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:96
+msgid "Date"
+msgstr "Datum"
+
 #. Label of the default_suppliers (Table MultiSelect) field in DocType 'Borgel
 #. Cost Group'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:65
 msgid "Default Suppliers"
 msgstr "Standardlieferanten"
 
+#. Label of the section_surcharges (Section Break) field in DocType 'Borgel
+#. Calculation Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:21
+msgid "Default Surcharges"
+msgstr "Standardzuschläge"
+
+#. Label of the description (Data) field in DocType 'Borgel Calculation Cost'
+#. Label of the description (Data) field in DocType 'Borgel Measurement Line'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:124
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:175
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:49
+#: borgel_erp/borgel_kalkulation/doctype/borgel_measurement_line/borgel_measurement_line.json:25
+msgid "Description"
+msgstr "Beschreibung"
+
 #. Label of the disabled (Check) field in DocType 'Borgel Cost Group'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:77
 msgid "Disabled"
 msgstr "Deaktiviert"
 
+#: borgel_erp/borgel_kalkulation/formula.py:40
+#, python-brace-format
+msgid "Division by zero in formula: {0}"
+msgstr "Division durch null in der Formel: {0}"
+
+#. Label of the language (Link) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:75
+msgid "Document Language"
+msgstr "Dokumentsprache"
+
+#. Option for the 'Status' (Select) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:118
+msgid "Draft"
+msgstr "Entwurf"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:165
+msgid "Each line is a formula, e.g. 2*(12,5+3). The results add up to the quantity of the position."
+msgstr "Jede Zeile ist eine Formel, z. B. 2*(12,5+3). Die Ergebnisse ergeben zusammen die Menge der Position."
+
 #: borgel_erp/public/js/doctype/sales_order.js:27
 msgid "Each supplier only receives the positions of its trade. Suppliers are taken from the cost group."
 msgstr "Jeder Lieferant erhält nur die Positionen seines Gewerks. Die Lieferanten kommen aus der Kostengruppe."
 
+#. Label of the edit_costs (Button) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:129
+msgid "Edit Cost Lines"
+msgstr "Kostenzeilen bearbeiten"
+
+#. Label of the edit_measurement (Button) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:134
+msgid "Edit Measurement"
+msgstr "Aufmaß bearbeiten"
+
+#: borgel_erp/borgel_kalkulation/formula.py:33
+msgid "Empty formula."
+msgstr "Leere Formel."
+
 #. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#. Label of the total_equipment (Currency) field in DocType 'Borgel
+#. Calculation'
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Calculation
+#. Cost'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:232
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:40
 msgid "Equipment"
 msgstr "Gerät"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:53
+#. Label of the surcharge_equipment (Percent) field in DocType 'Borgel
+#. Calculation'
+#. Calculation Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:183
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:37
+msgid "Equipment Surcharge (%)"
+msgstr "Zuschlag Gerät (%)"
+
+#. Label of the formula (Data) field in DocType 'Borgel Measurement Line'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:176
+#: borgel_erp/borgel_kalkulation/doctype/borgel_measurement_line/borgel_measurement_line.json:32
+msgid "Formula"
+msgstr "Formel"
+
+#: borgel_erp/borgel_kalkulation/formula.py:35
+#, python-brace-format
+msgid "Formula is too long: {0}"
+msgstr "Formel ist zu lang: {0}"
+
+#. Option for the 'Row Type' (Select) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:33
+msgid "Group"
+msgstr "Gruppe"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:52
 #, python-brace-format
 msgid "Incomplete quotations (no total): {0}"
 msgstr "Unvollständige Angebote (ohne Summe): {0}"
 
+#: borgel_erp/borgel_kalkulation/formula.py:42
+#, python-brace-format
+msgid "Invalid formula: {0}"
+msgstr "Ungültige Formel: {0}"
+
+#. Label of the is_addendum (Check) field in DocType 'Borgel Calculation'
+#. Label of the borgel_is_addendum (Check) field in DocType 'Quotation'
+#. Label of the borgel_is_addendum (Check) field in DocType 'Sales Order'
+#. Label of the borgel_is_addendum (Check) field in DocType 'Sales Invoice'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:142
+#: borgel_erp/fixtures/custom_field.json:100
+msgid "Is Addendum"
+msgstr "Ist Nachtrag"
+
 #. Label of a Link in the Borgel Einkauf Workspace
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:17
+#. Label of the item (Link) field in DocType 'Borgel Calculation Cost'
+#. Label of the item (Link) field in DocType 'Borgel Calculation Position'
 #: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:48
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:87
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:109
 msgid "Item"
 msgstr "Artikel"
+
+#. Label of the default_item (Link) field in DocType 'Borgel Calculation
+#. Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:61
+msgid "Item for Positions without Item"
+msgstr "Artikel für Positionen ohne Artikel"
+
+#: borgel_erp/borgel_erp/numbering.py:38
+#, python-brace-format
+msgid "Items come from quotations with different calculation numbers: {0}"
+msgstr "Die Positionen stammen aus Angeboten mit verschiedenen Kalkulationsnummern: {0}"
 
 #: borgel_erp/borgel_einkauf/purchasing.py:68
 #, python-brace-format
 msgid "Items {0} do not belong to customer order {1}."
 msgstr "Die Positionen {0} gehören nicht zum Kundenauftrag {1}."
 
+#. Label of the borgel_lv_group (Data) field in DocType 'Quotation Item'
+#. Label of the borgel_lv_group (Data) field in DocType 'Sales Order Item'
+#. Label of the borgel_lv_group (Data) field in DocType 'Sales Invoice Item'
+#: borgel_erp/fixtures/custom_field.json:676
+msgid "LV Group"
+msgstr "LV-Gruppe"
+
 #. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#. Label of the total_labour (Currency) field in DocType 'Borgel Calculation'
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Calculation
+#. Cost'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:225
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:40
 msgid "Labour"
 msgstr "Lohn"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:59
+#. Label of the surcharge_labour (Percent) field in DocType 'Borgel
+#. Calculation'
+#. Label of the surcharge_labour (Percent) field in DocType 'Borgel Calculation
+#. Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:178
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:32
+msgid "Labour Surcharge (%)"
+msgstr "Zuschlag Lohn (%)"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:111
+msgid "Lines with a purchase rate of 0 are not saved."
+msgstr "Zeilen mit Einkaufspreis 0 werden nicht gespeichert."
+
+#. Label of the long_text (Small Text) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:98
+msgid "Long Text"
+msgstr "Langtext"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:62
 #, python-brace-format
 msgid "Lowest complete quotation: {0}"
 msgstr "Günstigstes vollständiges Angebot: {0}"
+
+#. Label of the main_cost_group (Link) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:150
+msgid "Main Cost Group"
+msgstr "Haupt-Kostengruppe"
+
+#. Label of the main_order (Link) field in DocType 'Borgel Calculation'
+#. Label of the borgel_main_order (Link) field in DocType 'Quotation'
+#. Label of the borgel_main_order (Link) field in DocType 'Sales Order'
+#. Label of the borgel_main_order (Link) field in DocType 'Sales Invoice'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:147
+#: borgel_erp/fixtures/custom_field.json:164
+msgid "Main Order"
+msgstr "Hauptauftrag"
+
+#: borgel_erp/borgel_erp/numbering.py:58
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.py:65
+#, python-brace-format
+msgid "Main order {0} must be submitted."
+msgstr "Hauptauftrag {0} muss gebucht sein."
+
+#. Label of the margin_percent (Percent) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:284
+msgid "Margin on Sales (%)"
+msgstr "Marge auf den Verkaufspreis (%)"
 
 #. Label of a Card Break in the Borgel Einkauf Workspace
 #: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:19
@@ -188,11 +493,45 @@ msgid "Master Data"
 msgstr "Stammdaten"
 
 #. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#. Label of the total_material (Currency) field in DocType 'Borgel Calculation'
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Calculation
+#. Cost'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:218
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:40
 msgid "Material"
 msgstr "Material"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:42
+#. Label of the surcharge_material (Percent) field in DocType 'Borgel
+#. Calculation'
+#. Calculation Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:173
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:27
+msgid "Material Surcharge (%)"
+msgstr "Zuschlag Material (%)"
+
+#. Label of the section_measurement (Section Break) field in DocType 'Borgel
+#. Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:302
+msgid "Measurement"
+msgstr "Aufmaß"
+
+#. Label of the measurements (Table) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:308
+msgid "Measurement Lines"
+msgstr "Aufmaßzeilen"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:160
+#, python-brace-format
+msgid "Measurement for {0}"
+msgstr "Aufmaß für {0}"
+
+#. Label of the net_total (Currency) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:275
+msgid "Net Total"
+msgstr "Nettosumme"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:45
 msgid "No submitted supplier quotation yet."
 msgstr "Noch kein gebuchtes Lieferantenangebot vorhanden."
 
@@ -201,19 +540,67 @@ msgstr "Noch kein gebuchtes Lieferantenangebot vorhanden."
 msgid "No suppliers for: {0}. Add default suppliers to the cost group or choose suppliers explicitly."
 msgstr "Keine Lieferanten für: {0}. Hinterlege Standardlieferanten in der Kostengruppe oder wähle Lieferanten direkt aus."
 
+#. Description of the 'Formula' (Data) field in DocType 'Borgel Measurement
+#. Line'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_measurement_line/borgel_measurement_line.json:36
+msgid "Numbers with + - * / and brackets, e.g. 2*(12,5+3)"
+msgstr "Zahlen mit + - * / und Klammern, z. B. 2*(12,5+3)"
+
 #: borgel_erp/public/js/doctype/sales_order.js:25
 msgid "One request per cost group"
 msgstr "Eine Anfrage je Kostengruppe"
 
+#: borgel_erp/borgel_erp/numbering.py:60
+#, python-brace-format
+msgid "Order {0} is itself an addendum. Choose the main order."
+msgstr "Auftrag {0} ist selbst ein Nachtrag. Wähle den Hauptauftrag."
+
+#. Option for the 'Status' (Select) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:118
+msgid "Ordered"
+msgstr "Beauftragt"
+
 #. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#. Label of the total_other (Currency) field in DocType 'Borgel Calculation'
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Calculation
+#. Cost'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:250
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:40
 msgid "Other"
 msgstr "Sonstiges"
+
+#. Label of the surcharge_other (Percent) field in DocType 'Borgel Calculation'
+#. Label of the surcharge_other (Percent) field in DocType 'Borgel Calculation
+#. Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:197
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:51
+msgid "Other Surcharge (%)"
+msgstr "Zuschlag Sonstiges (%)"
 
 #: borgel_erp/borgel_einkauf/purchasing.py:202
 msgid "Please send us your quotation for the items listed."
 msgstr "Bitte senden Sie uns Ihr Angebot für die aufgeführten Positionen."
 
+#. Option for the 'Row Type' (Select) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:33
+msgid "Position"
+msgstr "Position"
+
+#. Label of the pos_id (Data) field in DocType 'Borgel Calculation Cost'
+#. Label of the pos_id (Data) field in DocType 'Borgel Calculation Position'
+#. Label of the pos_id (Data) field in DocType 'Borgel Measurement Line'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:93
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:163
+#: borgel_erp/borgel_kalkulation/doctype/borgel_measurement_line/borgel_measurement_line.json:49
+msgid "Position Key"
+msgstr "Positionsschlüssel"
+
+#. Label of the position_oz (Data) field in DocType 'Borgel Calculation Cost'
+#. Label of the oz (Data) field in DocType 'Borgel Calculation Position'
+#. Label of the position_oz (Data) field in DocType 'Borgel Measurement Line'
+#. Label of the borgel_oz (Data) field in DocType 'Sales Invoice Item'
 #. Label of the borgel_oz (Data) field in DocType 'Quotation Item'
 #. Label of the borgel_oz (Data) field in DocType 'Material Request Item'
 #. Label of the borgel_oz (Data) field in DocType 'Request for Quotation Item'
@@ -221,11 +608,26 @@ msgstr "Bitte senden Sie uns Ihr Angebot für die aufgeführten Positionen."
 #. Label of the borgel_oz (Data) field in DocType 'Sales Order Item'
 #. Label of the borgel_oz (Data) field in DocType 'Purchase Order Item'
 #: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:16
-#: borgel_erp/fixtures/custom_field.json:36
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:22
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:41
+#: borgel_erp/borgel_kalkulation/doctype/borgel_measurement_line/borgel_measurement_line.json:17
+#: borgel_erp/fixtures/custom_field.json:804
 #: borgel_erp/public/js/doctype/sales_order.js:46
 msgid "Position No. (OZ)"
 msgstr "Ordnungszahl (OZ)"
 
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.py:86
+#, python-brace-format
+msgid "Position numbers (OZ) must be unique: {0}"
+msgstr "Ordnungszahlen (OZ) müssen eindeutig sein: {0}"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.py:209
+#, python-brace-format
+msgid "Position {0} has no item. Set an item or the default item in Borgel Calculation Settings."
+msgstr "Position {0} hat keinen Artikel. Setze einen Artikel oder den Standardartikel in den Kalkulationseinstellungen."
+
+#. Label of the positions (Table) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:207
 #: borgel_erp/public/js/doctype/sales_order.js:40
 msgid "Positions"
 msgstr "Positionen"
@@ -238,8 +640,38 @@ msgstr "Positionen"
 msgid "Price Comparison"
 msgstr "Preisspiegel"
 
+#. Label of the price_mode (Select) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:121
+msgid "Price Mode"
+msgstr "Preisart"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:109
+msgid "Price mode Total: amounts cover the whole position."
+msgstr "Preisart Gesamt: Beträge gelten für die ganze Position."
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:110
+msgid "Price mode Unit: amounts are per unit of the position."
+msgstr "Preisart Einheit: Beträge gelten je Einheit der Position."
+
+#. Label of the project (Link) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:111
+msgid "Project"
+msgstr "Projekt"
+
+#: borgel_erp/borgel_erp/numbering.py:102
+#, python-brace-format
+msgid "Project {0} created."
+msgstr "Projekt {0} angelegt."
+
+#. Name of a role
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:377
+msgid "Projects Manager"
+msgstr "Projektleiter"
+
 #. Name of a role
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:110
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:365
 msgid "Purchase Manager"
 msgstr "Einkaufsleiter"
 
@@ -248,8 +680,15 @@ msgstr "Einkaufsleiter"
 msgid "Purchase Order"
 msgstr "Bestellung"
 
+#. Label of the rate (Currency) field in DocType 'Borgel Calculation Cost'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:127
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:70
+msgid "Purchase Rate"
+msgstr "Einkaufspreis"
+
 #. Name of a role
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:122
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:371
 msgid "Purchase User"
 msgstr "Einkaufsbenutzer"
 
@@ -259,10 +698,35 @@ msgstr "Einkaufsbenutzer"
 msgid "Purchasing"
 msgstr "Einkauf"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:19
+#. Label of the qty (Float) field in DocType 'Borgel Calculation Cost'
+#. Label of the qty (Float) field in DocType 'Borgel Calculation Position'
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:18
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:125
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:56
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:56
 #: borgel_erp/public/js/doctype/sales_order.js:48
 msgid "Quantity"
 msgstr "Menge"
+
+#. Label of the from_measurement (Check) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:157
+msgid "Quantity from Measurement"
+msgstr "Menge aus Aufmaß"
+
+#. Label of the quotation (Link) field in DocType 'Borgel Calculation'
+#. Label of the section_items (Section Break) field in DocType 'Borgel
+#. Calculation Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:14
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:127
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:56
+msgid "Quotation"
+msgstr "Angebot"
+
+#. Option for the 'Status' (Select) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:118
+msgid "Quoted"
+msgstr "Angeboten"
 
 #: borgel_erp/public/js/doctype/sales_order.js:45
 msgid "Request"
@@ -278,12 +742,36 @@ msgstr "Angebotsanfrage"
 msgid "Requests for Quotation"
 msgstr "Angebotsanfragen"
 
+#. Label of the result (Float) field in DocType 'Borgel Measurement Line'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_measurement_line/borgel_measurement_line.json:41
+msgid "Result"
+msgstr "Ergebnis"
+
+#. Label of the row_type (Select) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:32
+msgid "Row Type"
+msgstr "Zeilenart"
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.py:93
+#, python-brace-format
+msgid "Row {0} in {1} belongs to no position."
+msgstr "Zeile {0} in {1} gehört zu keiner Position."
+
+#. Name of a role
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:341
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:90
+msgid "Sales Manager"
+msgstr "Vertriebsleiter"
+
 #. Name of a role
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:134
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:353
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:102
 msgid "Sales User"
 msgstr "Vertriebsbenutzer"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:31
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:34
 #: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:10
 msgid "Select a request for quotation."
 msgstr "Wähle eine Angebotsanfrage aus."
@@ -293,11 +781,16 @@ msgstr "Wähle eine Angebotsanfrage aus."
 msgid "Select at least one item."
 msgstr "Wähle mindestens eine Position aus."
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:18
+#. Label of the short_text (Data) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:17
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:48
 #: borgel_erp/public/js/doctype/sales_order.js:47
 msgid "Short Text"
 msgstr "Kurztext"
 
+#. Label of the show_long_text (Check) field in DocType 'Borgel Calculation
+#. Position'
 #. Label of the borgel_show_long_text (Check) field in DocType 'Material
 #. Request Item'
 #. Label of the borgel_show_long_text (Check) field in DocType 'Request for
@@ -307,14 +800,34 @@ msgstr "Kurztext"
 #. Label of the borgel_show_long_text (Check) field in DocType 'Sales Order
 #. Item'
 #. Label of the borgel_show_long_text (Check) field in DocType 'Purchase Order
-#: borgel_erp/fixtures/custom_field.json:1508
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:103
+#: borgel_erp/fixtures/custom_field.json:2596
 msgid "Show Long Text in Print"
 msgstr "Langtext im Druck anzeigen"
 
+#. Label of the status (Select) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:117
+msgid "Status"
+msgstr "Status"
+
 #. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#. Label of the total_subcontracting (Currency) field in DocType 'Borgel
+#. Calculation'
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Calculation
+#. Cost'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:243
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:40
 msgid "Subcontracting"
 msgstr "Fremdleistung"
+
+#. Label of the surcharge_subcontracting (Percent) field in DocType 'Borgel
+#. Calculation'
+#. Calculation Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:192
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:46
+msgid "Subcontracting Surcharge (%)"
+msgstr "Zuschlag Fremdleistung (%)"
 
 #: borgel_erp/borgel_einkauf/purchasing.py:174
 #, python-brace-format
@@ -324,7 +837,7 @@ msgstr "Buche das Lieferantenangebot {0}, bevor du es beauftragst."
 #. Label of the supplier (Link) field in DocType 'Borgel Cost Group Supplier'
 #. Label of a Link in the Borgel Einkauf Workspace
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group_supplier/borgel_cost_group_supplier.json:17
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:51
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:54
 #: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:38
 msgid "Supplier"
 msgstr "Lieferant"
@@ -364,10 +877,37 @@ msgstr "Lieferanten, die für diese Kostengruppe standardmäßig Anfragen erhalt
 msgid "Surcharge (%)"
 msgstr "Zuschlag (%)"
 
+#. Label of the section_surcharges (Section Break) field in DocType 'Borgel
+#. Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:167
+msgid "Surcharges"
+msgstr "Zuschläge"
+
 #. Name of a role
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:98
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:329
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:78
 msgid "System Manager"
 msgstr "Systemmanager"
+
+#. Label of the section_text (Section Break) field in DocType 'Borgel
+#. Calculation Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:92
+msgid "Text"
+msgstr "Text"
+
+#: borgel_erp/borgel_erp/numbering.py:62
+msgid "The addendum must have the same customer as the main order."
+msgstr "Der Nachtrag muss denselben Kunden haben wie der Hauptauftrag."
+
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.py:185
+msgid "The calculation has no positions."
+msgstr "Die Kalkulation hat keine Positionen."
+
+#. Label of the title (Data) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:53
+msgid "Title"
+msgstr "Titel"
 
 #. Label of the title_en (Data) field in DocType 'Borgel Cost Group'
 #: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:54
@@ -379,14 +919,66 @@ msgstr "Bezeichnung (Englisch)"
 msgid "Title (German)"
 msgstr "Bezeichnung (Deutsch)"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:44
+#. Option for the 'Price Mode' (Select) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:43
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:122
 msgid "Total"
-msgstr "Summe"
+msgstr "Gesamt"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:20
+#. Label of the total_cost (Currency) field in DocType 'Borgel Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:261
+msgid "Total Cost"
+msgstr "Gesamtkosten"
+
+#. Label of the total_surcharge (Currency) field in DocType 'Borgel
+#. Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:268
+msgid "Total Surcharge"
+msgstr "Gesamtzuschlag"
+
+#. Label of the section_totals (Section Break) field in DocType 'Borgel
+#. Calculation'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.json:213
+msgid "Totals"
+msgstr "Summen"
+
+#. Label of the uom (Link) field in DocType 'Borgel Calculation Cost'
+#. Label of the uom (Link) field in DocType 'Borgel Calculation Position'
+#. Option for the 'Price Mode' (Select) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:19
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation/borgel_calculation.js:126
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_cost/borgel_calculation_cost.json:64
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:65
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:122
 #: borgel_erp/public/js/doctype/sales_order.js:49
 msgid "Unit"
 msgstr "Einheit"
+
+#. Label of the unit_cost (Currency) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:143
+msgid "Unit Cost"
+msgstr "Einheitskosten"
+
+#. Label of the unit_price (Currency) field in DocType 'Borgel Calculation
+#. Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:74
+msgid "Unit Price"
+msgstr "Einheitspreis"
+
+#. Description of the 'Price Mode' (Select) field in DocType 'Borgel
+#. Calculation Position'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_position/borgel_calculation_position.json:124
+msgid "Unit: cost lines are per unit. Total: cost lines cover the whole position."
+msgstr "Einheit: Kostenzeilen gelten je Einheit. Gesamt: Kostenzeilen gelten für die ganze Position."
+
+#. Description of the 'Default Surcharges' (Section Break) field in DocType
+#. 'Borgel Calculation Settings'
+#: borgel_erp/borgel_kalkulation/doctype/borgel_calculation_settings/borgel_calculation_settings.json:22
+msgid "Used for new calculations only. Existing calculations keep their surcharges."
+msgstr "Gilt nur für neue Kalkulationen. Bestehende Kalkulationen behalten ihre Zuschläge."
 
 #: borgel_erp/borgel_einkauf/purchasing.py:87
 msgid "without cost group"
@@ -397,12 +989,12 @@ msgstr "ohne Kostengruppe"
 msgid "{0} requests for quotation created"
 msgstr "{0} Angebotsanfragen erstellt"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:27
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:26
 #, python-brace-format
 msgid "{0}: Total"
 msgstr "{0}: Gesamt"
 
-#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:24
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:23
 #, python-brace-format
 msgid "{0}: Unit Price"
 msgstr "{0}: Einheitspreis"

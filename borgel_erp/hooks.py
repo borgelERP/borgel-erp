@@ -294,10 +294,12 @@ doctype_js = {
 	"Request for Quotation": "public/js/doctype/request_for_quotation.js",
 }
 
+after_install = "borgel_erp.borgel_kalkulation.setup.install"
+
 # Custom Fields and Property Setters of this app travel as fixtures.
 fixtures = [
-	{"dt": "Custom Field", "filters": [["module", "in", ["Borgel ERP", "Borgel Einkauf"]]]},
-	{"dt": "Property Setter", "filters": [["module", "in", ["Borgel ERP", "Borgel Einkauf"]]]},
+	{"dt": "Custom Field", "filters": [["module", "in", ["Borgel ERP", "Borgel Einkauf", "Borgel Kalkulation"]]]},
+	{"dt": "Property Setter", "filters": [["module", "in", ["Borgel ERP", "Borgel Einkauf", "Borgel Kalkulation"]]]},
 ]
 
 # Calculation number (offer phase) and project number (from customer order), linked.

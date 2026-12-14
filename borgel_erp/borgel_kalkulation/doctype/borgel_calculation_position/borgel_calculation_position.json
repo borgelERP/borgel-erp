@@ -1,0 +1,181 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "row_type",
+  "oz",
+  "short_text",
+  "qty",
+  "uom",
+  "unit_price",
+  "amount",
+  "section_text",
+  "long_text",
+  "show_long_text",
+  "item",
+  "section_calc",
+  "price_mode",
+  "edit_costs",
+  "edit_measurement",
+  "column_break_calc",
+  "unit_cost",
+  "main_cost_group",
+  "from_measurement",
+  "pos_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "row_type",
+   "fieldtype": "Select",
+   "label": "Row Type",
+   "options": "Position\nGroup",
+   "default": "Position",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "oz",
+   "fieldtype": "Data",
+   "label": "Position No. (OZ)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "short_text",
+   "fieldtype": "Data",
+   "label": "Short Text",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.row_type=='Position'"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "Unit",
+   "options": "UOM",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.row_type=='Position'"
+  },
+  {
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "label": "Unit Price",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "options": "currency"
+  },
+  {
+   "fieldname": "section_text",
+   "fieldtype": "Section Break",
+   "label": "Text",
+   "depends_on": "eval:doc.row_type=='Position'"
+  },
+  {
+   "fieldname": "long_text",
+   "fieldtype": "Small Text",
+   "label": "Long Text"
+  },
+  {
+   "fieldname": "show_long_text",
+   "fieldtype": "Check",
+   "label": "Show Long Text in Print",
+   "default": "1"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "section_calc",
+   "fieldtype": "Section Break",
+   "label": "Calculation",
+   "depends_on": "eval:doc.row_type=='Position'"
+  },
+  {
+   "fieldname": "price_mode",
+   "fieldtype": "Select",
+   "label": "Price Mode",
+   "options": "Unit\nTotal",
+   "default": "Unit",
+   "description": "Unit: cost lines are per unit. Total: cost lines cover the whole position."
+  },
+  {
+   "fieldname": "edit_costs",
+   "fieldtype": "Button",
+   "label": "Edit Cost Lines"
+  },
+  {
+   "fieldname": "edit_measurement",
+   "fieldtype": "Button",
+   "label": "Edit Measurement"
+  },
+  {
+   "fieldname": "column_break_calc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unit_cost",
+   "fieldtype": "Currency",
+   "label": "Unit Cost",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "main_cost_group",
+   "fieldtype": "Link",
+   "label": "Main Cost Group",
+   "options": "Borgel Cost Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "from_measurement",
+   "fieldtype": "Check",
+   "label": "Quantity from Measurement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pos_id",
+   "fieldtype": "Data",
+   "label": "Position Key",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 0
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borgel Kalkulation",
+ "name": "Borgel Calculation Position",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

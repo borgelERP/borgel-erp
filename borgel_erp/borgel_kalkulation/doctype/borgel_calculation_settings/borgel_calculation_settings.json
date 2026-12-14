@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_surcharges",
+  "surcharge_material",
+  "surcharge_labour",
+  "surcharge_equipment",
+  "column_break_s",
+  "surcharge_subcontracting",
+  "surcharge_other",
+  "section_items",
+  "default_item"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_surcharges",
+   "fieldtype": "Section Break",
+   "label": "Default Surcharges",
+   "description": "Used for new calculations only. Existing calculations keep their surcharges."
+  },
+  {
+   "fieldname": "surcharge_material",
+   "fieldtype": "Percent",
+   "label": "Material Surcharge (%)"
+  },
+  {
+   "fieldname": "surcharge_labour",
+   "fieldtype": "Percent",
+   "label": "Labour Surcharge (%)"
+  },
+  {
+   "fieldname": "surcharge_equipment",
+   "fieldtype": "Percent",
+   "label": "Equipment Surcharge (%)"
+  },
+  {
+   "fieldname": "column_break_s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "surcharge_subcontracting",
+   "fieldtype": "Percent",
+   "label": "Subcontracting Surcharge (%)"
+  },
+  {
+   "fieldname": "surcharge_other",
+   "fieldtype": "Percent",
+   "label": "Other Surcharge (%)"
+  },
+  {
+   "fieldname": "section_items",
+   "fieldtype": "Section Break",
+   "label": "Quotation"
+  },
+  {
+   "fieldname": "default_item",
+   "fieldtype": "Link",
+   "label": "Item for Positions without Item",
+   "options": "Item"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-14 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borgel Kalkulation",
+ "name": "Borgel Calculation Settings",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "issingle": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ]
+}

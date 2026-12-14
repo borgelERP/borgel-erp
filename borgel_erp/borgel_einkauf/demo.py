@@ -22,6 +22,9 @@ def create():
 	if frappe.conf.get("borgel_environment") == "production":
 		frappe.throw("Demo data is not allowed on production.")
 
+	from borgel_erp.borgel_kalkulation.setup import install
+
+	install()  # 30 cost groups, LV item, custom fields
 	company = _company(DEMO_COMPANY, DEMO_ABBR)
 	sup = {
 		"roof_a": _supplier("Dachprofile Nord GmbH", "de"),
@@ -32,16 +35,18 @@ def create():
 		"facade": _supplier("Fassadenelemente Ost GmbH", "de"),
 	}
 	cg = {
-		"roof": _cost_group("3228", "Dach Trapezprofile", "Roof trapezoidal sheets", "Material", [sup["roof_a"], sup["roof_b"]]),
-		"insul": _cost_group("3229", "Wärmedämmung", "Thermal insulation", "Material", [sup["insul"], sup["insul_b"]]),
-		"crane": _cost_group("3240", "Krane", "Cranes", "Equipment", [sup["crane"]]),
-		"facade": _cost_group("3231", "Fassade Sandwichelemente", "Facade sandwich panels", "Material", [sup["facade"]]),
+		"roof": _cost_group("06", "Dach Trapezprofile", "Roof trapezoidal sheets", "Material", [sup["roof_a"], sup["roof_b"]]),
+		"insul": _cost_group("12", "Wärmedämmung", "Thermal insulation", "Material", [sup["insul"], sup["insul_b"]]),
+		"crane": _cost_group("18", "Krane", "Cranes", "Equipment", [sup["crane"]]),
+		"facade": _cost_group("09", "Wand Sandwichprofile", "Wall sandwich panels", "Material", [sup["facade"]]),
 	}
+	_retire_old_demo_groups(cg)
+	_rename_day_uom()
 	items = {
 		"trapez": _item("TRAPEZ-135-088", "Trapezblech 135/310, 0,88 mm", "m²", cg["roof"]),
 		"rand": _item("RAND-TRAPEZ", "Randabschluss Trapezblech", "m", cg["roof"]),
 		"mw": _item("MW-035-200", "Mineralwolle WLG 035, 200 mm", "m²", cg["insul"]),
-		"kran": _item("KRAN-60T", "Mobilkran 60 t inkl. Bediener", "Tag", cg["crane"]),
+		"kran": _item("KRAN-60T", "Mobilkran 60 t inkl. Bediener", "Tage", cg["crane"]),
 		"sandwich": _item("SW-PANEL-120", "Sandwichelement Wand 120 mm, RAL 9006", "m²", cg["facade"]),
 	}
 	results = []
@@ -72,8 +77,98 @@ def create():
 			award=cg["facade"],
 		)
 	)
+	results.append(_calculation_demo(company, "Logistikzentrum Beispiel GmbH", results[0]["sales_order"], items))
 	frappe.db.commit()
 	return results
+
+
+OLD_DEMO_GROUPS = {"3228": "roof", "3229": "insul", "3240": "crane", "3231": "facade"}
+
+
+def _rename_day_uom():
+	# "Tag" collides with Frappe's own word "Tag" (= keyword) and is shown as "Schlagwort" in German
+	if frappe.db.exists("UOM", "Tag") and not frappe.db.exists("UOM", "Tage"):
+		frappe.rename_doc("UOM", "Tag", "Tage", force=True)
+
+
+def _retire_old_demo_groups(cg):
+	"""Phase 1 demo used numbers 3228-3240; move its items to the 30-group grid and disable the old groups."""
+	for old, key in OLD_DEMO_GROUPS.items():
+		if not frappe.db.exists("Borgel Cost Group", old):
+			continue
+		for item in frappe.get_all("Item", {"borgel_cost_group": old}, pluck="name"):
+			frappe.db.set_value("Item", item, "borgel_cost_group", cg[key])
+		frappe.db.set_value("Borgel Cost Group", old, "disabled", 1)
+
+
+def _calculation_demo(company, customer, main_order, items):
+	"""Calculation with groups, cost lines, measurement and surcharges -> quotation; plus an addendum
+	to the first order that joins its project."""
+	from erpnext.selling.doctype.quotation.quotation import make_sales_order
+
+	from borgel_erp.borgel_kalkulation.doctype.borgel_calculation.borgel_calculation import make_quotation
+
+	for uom in ("Stk", "psch"):
+		if not frappe.db.exists("UOM", uom):
+			frappe.get_doc({"doctype": "UOM", "uom_name": uom}).insert()
+
+	def calc(title, positions, **kw):
+		doc = frappe.new_doc("Borgel Calculation")
+		doc.update({"title": title, "company": company, "customer": customer, "surcharge_material": 25,
+			"surcharge_subcontracting": 15, "surcharge_equipment": 10, "surcharge_labour": 0, "surcharge_other": 10})
+		doc.update(kw)
+		for oz, text, qty, uom, mode, item, costs, measure in positions:
+			key = frappe.generate_hash(length=10)
+			doc.append("positions", {"oz": oz, "short_text": text, "row_type": "Group" if qty is None else "Position",
+				"qty": qty, "uom": uom, "price_mode": mode or "Unit", "item": item, "pos_id": key,
+				"long_text": None if qty is None else text})
+			for group, rate, description in costs:
+				doc.append("costs", {"pos_id": key, "cost_group": group, "qty": 1, "rate": rate, "description": description})
+			for description, formula in measure:
+				doc.append("measurements", {"pos_id": key, "description": description, "formula": formula})
+		doc.insert()
+		return doc
+
+	main = calc(
+		"Logistikzentrum Beispiel – Gebäudehülle Halle 1+2",
+		[
+			("1", "Dach", None, None, None, None, [], []),
+			("1.1", "Trapezblech 135/310, 0,88 mm, verlegen", 0, "m²", "Unit", items["trapez"],
+				[("06", 27.80, "Trapezblech"), ("14", 2.10, "Setzbolzen"), ("05", 9.50, "Montagekolonne")],
+				[("Halle 1", "60*35"), ("Halle 2", "60*35")]),
+			("1.2", "Mineralwolle WLG 035, 200 mm", 4200, "m²", "Unit", items["mw"],
+				[("12", 14.95, "Dämmung"), ("05", 3.20, "Verlegen")], []),
+			("2", "Wand", None, None, None, None, [], []),
+			("2.1", "Sandwichelement Wand 120 mm, RAL 9006", 0, "m²", "Unit", items["sandwich"],
+				[("09", 49.30, "Element"), ("13", 4.20, "Kantteile anteilig"), ("05", 11.00, "Montage")],
+				[("Längsseiten", "2*60*12"), ("Giebel", "2*35*12"), ("Abzug Tore", "-4*(5*5)")]),
+			("2.2", "Mobilkran 60 t inkl. Bediener", 6, "Tage", "Unit", items["kran"], [("18", 1450, "Kran")], []),
+			("3", "Baustelle und Planung", None, None, None, None, [], []),
+			("3.1", "Baustelleneinrichtung, Projektleitung und Werkplanung", 1, "psch", "Total", None,
+				[("17", 4500, "Container, Strom, Zaun"), ("02", 6000, "Projektleitung"), ("04", 3500, "Werkplanung")], []),
+		],
+	)
+	quotation = make_quotation(main.name)
+
+	addendum = calc(
+		"Nachtrag 1 – zusätzliche Lichtkuppeln",
+		[
+			("N1", "Nachtrag Dachlicht", None, None, None, None, [], []),
+			("N1.1", "Lichtkuppel 1,2 x 2,4 m inkl. Aufsetzkranz", 8, "Stk", "Unit", None,
+				[("23", 1850, "Lichtkuppel"), ("05", 240, "Einbau")], []),
+		],
+		is_addendum=1, main_order=main_order,
+	)
+	nt_quotation = frappe.get_doc("Quotation", make_quotation(addendum.name))
+	nt_quotation.submit()
+	nt_order = make_sales_order(nt_quotation.name)
+	nt_order.delivery_date = add_days(nowdate(), 30)
+	for row in nt_order.items:
+		row.delivery_date = nt_order.delivery_date
+	nt_order.insert()
+	nt_order.submit()
+	return {"calculation": main.name, "quotation": quotation, "addendum_calculation": addendum.name,
+		"addendum_order": nt_order.name, "addendum_project": nt_order.project}
 
 
 def _project_chain(company, customer, positions, quotes, award):
