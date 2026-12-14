@@ -1,7 +1,7 @@
 [project]
 name = "borgel_erp"
 authors = [
-    { name = "Borgel", email = "it@borgel.com"}
+    { name = "Borgel" }
 ]
 description = "Borgel-spezifische Erweiterungen für ERPNext: Einkauf aus Kundenauftrag, Preisspiegel, Zweisprachigkeit, Theme"
 requires-python = ">=3.14"

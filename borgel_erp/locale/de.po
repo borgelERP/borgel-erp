@@ -1,0 +1,409 @@
+# German translations for Borgel ERP.
+# Copyright (C) 2026 Borgel
+# This file is distributed under the same license as the Borgel ERP project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Borgel ERP VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-14 10:04+0000\n"
+"PO-Revision-Date: 2026-12-14 10:02+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#. Header text in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:3
+msgid "<span class=\"h4\"><b>Purchasing from Customer Orders</b></span>"
+msgstr "<span class=\"h4\"><b>Einkauf aus Kundenauftrag</b></span>"
+
+#: borgel_erp/public/js/doctype/sales_order.js:51
+msgid "Already requested"
+msgstr "Bereits angefragt"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:24
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:47
+msgid "Award"
+msgstr "Beauftragen"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:30
+msgid "Best Price"
+msgstr "Bestpreis"
+
+#. Name of a DocType
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:87
+msgid "Borgel Cost Group"
+msgstr "Borgel Kostengruppe"
+
+#. Name of a DocType
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group_supplier/borgel_cost_group_supplier.json:30
+msgid "Borgel Cost Group Supplier"
+msgstr "Borgel Kostengruppe Lieferant"
+
+#. Name of a Workspace
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:13
+msgid "Borgel Einkauf"
+msgstr "Borgel Einkauf"
+
+#. Name of a report
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.json:22
+msgid "Borgel Price Comparison"
+msgstr "Borgel Preisspiegel"
+
+#. Label of a Link in the Borgel Einkauf Workspace
+#. Label of a shortcut in the Borgel Einkauf Workspace
+#. Label of the borgel_cost_group (Link) field in DocType 'Quotation Item'
+#. Label of the borgel_cost_group (Link) field in DocType 'Material Request
+#. Item'
+#. Label of the borgel_cost_group (Link) field in DocType 'Request for
+#. Quotation Item'
+#. Label of the borgel_cost_group (Link) field in DocType 'Supplier Quotation
+#. Label of the borgel_cost_group (Link) field in DocType 'Sales Order Item'
+#. Label of the borgel_cost_group (Link) field in DocType 'Purchase Order Item'
+#. Quotation'
+#. Label of the borgel_cost_group (Link) field in DocType 'Item'
+#: borgel_erp/borgel_einkauf/test_purchasing.py:156
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:28
+#: borgel_erp/fixtures/custom_field.json:292
+#: borgel_erp/public/js/doctype/sales_order.js:50
+msgid "Cost Group"
+msgstr "Kostengruppe"
+
+#. Label of the cost_group_no (Data) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:26
+msgid "Cost Group No."
+msgstr "Kostengruppen-Nr."
+
+#. Label of the cost_type (Select) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:36
+msgid "Cost Type"
+msgstr "Kostenart"
+
+#: borgel_erp/public/js/doctype/sales_order.js:8
+#: borgel_erp/public/js/doctype/sales_order.js:56
+msgid "Create"
+msgstr "Erstellen"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:62
+msgid "Create Purchase Order"
+msgstr "Bestellung erstellen"
+
+#: borgel_erp/public/js/doctype/sales_order.js:19
+msgid "Create Requests for Quotation"
+msgstr "Anfragen erstellen"
+
+#: borgel_erp/public/js/doctype/request_for_quotation.js:12
+#, python-brace-format
+msgid "Created from customer order {0}."
+msgstr "Erstellt aus Kundenauftrag {0}."
+
+#: borgel_erp/public/js/doctype/sales_order.js:72
+msgid "Creating requests for quotation"
+msgstr "Anfragen werden erstellt"
+
+#. Label of a shortcut in the Borgel Einkauf Workspace
+#. Label of the borgel_sales_order (Link) field in DocType 'Material Request
+#. Item'
+#. Label of the borgel_sales_order (Link) field in DocType 'Request for
+#. Quotation Item'
+#. Label of the borgel_sales_order (Link) field in DocType 'Supplier Quotation
+#. Quotation'
+#. Label of the borgel_sales_order (Link) field in DocType 'Purchase Order
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:80
+#: borgel_erp/fixtures/custom_field.json:612
+msgid "Customer Order"
+msgstr "Kundenauftrag"
+
+#. Label of the borgel_sales_order_item (Data) field in DocType 'Material
+#. Request Item'
+#. Label of the borgel_sales_order_item (Data) field in DocType 'Request for
+#. Quotation Item'
+#. Label of the borgel_sales_order_item (Data) field in DocType 'Supplier
+#. Label of the borgel_sales_order_item (Data) field in DocType 'Purchase Order
+#. Item'
+#: borgel_erp/fixtures/custom_field.json:996
+msgid "Customer Order Item"
+msgstr "Kundenauftragsposition"
+
+#: borgel_erp/borgel_einkauf/purchasing.py:254
+#, python-brace-format
+msgid "Customer order {0} must be submitted first."
+msgstr "Kundenauftrag {0} muss zuerst gebucht werden."
+
+#. Label of the default_suppliers (Table MultiSelect) field in DocType 'Borgel
+#. Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:65
+msgid "Default Suppliers"
+msgstr "Standardlieferanten"
+
+#. Label of the disabled (Check) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:77
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+#: borgel_erp/public/js/doctype/sales_order.js:27
+msgid "Each supplier only receives the positions of its trade. Suppliers are taken from the cost group."
+msgstr "Jeder Lieferant erhält nur die Positionen seines Gewerks. Die Lieferanten kommen aus der Kostengruppe."
+
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+msgid "Equipment"
+msgstr "Gerät"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:53
+#, python-brace-format
+msgid "Incomplete quotations (no total): {0}"
+msgstr "Unvollständige Angebote (ohne Summe): {0}"
+
+#. Label of a Link in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:17
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:48
+msgid "Item"
+msgstr "Artikel"
+
+#: borgel_erp/borgel_einkauf/purchasing.py:68
+#, python-brace-format
+msgid "Items {0} do not belong to customer order {1}."
+msgstr "Die Positionen {0} gehören nicht zum Kundenauftrag {1}."
+
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+msgid "Labour"
+msgstr "Lohn"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:59
+#, python-brace-format
+msgid "Lowest complete quotation: {0}"
+msgstr "Günstigstes vollständiges Angebot: {0}"
+
+#. Label of a Card Break in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:19
+msgid "Master Data"
+msgstr "Stammdaten"
+
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+msgid "Material"
+msgstr "Material"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:42
+msgid "No submitted supplier quotation yet."
+msgstr "Noch kein gebuchtes Lieferantenangebot vorhanden."
+
+#: borgel_erp/borgel_einkauf/purchasing.py:89
+#, python-brace-format
+msgid "No suppliers for: {0}. Add default suppliers to the cost group or choose suppliers explicitly."
+msgstr "Keine Lieferanten für: {0}. Hinterlege Standardlieferanten in der Kostengruppe oder wähle Lieferanten direkt aus."
+
+#: borgel_erp/public/js/doctype/sales_order.js:25
+msgid "One request per cost group"
+msgstr "Eine Anfrage je Kostengruppe"
+
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+msgid "Other"
+msgstr "Sonstiges"
+
+#: borgel_erp/borgel_einkauf/purchasing.py:202
+msgid "Please send us your quotation for the items listed."
+msgstr "Bitte senden Sie uns Ihr Angebot für die aufgeführten Positionen."
+
+#. Label of the borgel_oz (Data) field in DocType 'Quotation Item'
+#. Label of the borgel_oz (Data) field in DocType 'Material Request Item'
+#. Label of the borgel_oz (Data) field in DocType 'Request for Quotation Item'
+#. Label of the borgel_oz (Data) field in DocType 'Supplier Quotation Item'
+#. Label of the borgel_oz (Data) field in DocType 'Sales Order Item'
+#. Label of the borgel_oz (Data) field in DocType 'Purchase Order Item'
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:16
+#: borgel_erp/fixtures/custom_field.json:36
+#: borgel_erp/public/js/doctype/sales_order.js:46
+msgid "Position No. (OZ)"
+msgstr "Ordnungszahl (OZ)"
+
+#: borgel_erp/public/js/doctype/sales_order.js:40
+msgid "Positions"
+msgstr "Positionen"
+
+#. Label of a shortcut in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/test_purchasing.py:155
+#: borgel_erp/borgel_einkauf/test_purchasing.py:158
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:101
+#: borgel_erp/public/js/doctype/request_for_quotation.js:5
+msgid "Price Comparison"
+msgstr "Preisspiegel"
+
+#. Name of a role
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:110
+msgid "Purchase Manager"
+msgstr "Einkaufsleiter"
+
+#. Label of a shortcut in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:109
+msgid "Purchase Order"
+msgstr "Bestellung"
+
+#. Name of a role
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:122
+msgid "Purchase User"
+msgstr "Einkaufsbenutzer"
+
+#. Label of the section_purchasing (Section Break) field in DocType 'Borgel
+#. Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:59
+msgid "Purchasing"
+msgstr "Einkauf"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:19
+#: borgel_erp/public/js/doctype/sales_order.js:48
+msgid "Quantity"
+msgstr "Menge"
+
+#: borgel_erp/public/js/doctype/sales_order.js:45
+msgid "Request"
+msgstr "Anfragen"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:5
+msgid "Request for Quotation"
+msgstr "Angebotsanfrage"
+
+#. Label of a shortcut in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:87
+#: borgel_erp/public/js/doctype/sales_order.js:6
+msgid "Requests for Quotation"
+msgstr "Angebotsanfragen"
+
+#. Name of a role
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:134
+msgid "Sales User"
+msgstr "Vertriebsbenutzer"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:31
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:10
+msgid "Select a request for quotation."
+msgstr "Wähle eine Angebotsanfrage aus."
+
+#: borgel_erp/borgel_einkauf/purchasing.py:70
+#: borgel_erp/public/js/doctype/sales_order.js:60
+msgid "Select at least one item."
+msgstr "Wähle mindestens eine Position aus."
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:18
+#: borgel_erp/public/js/doctype/sales_order.js:47
+msgid "Short Text"
+msgstr "Kurztext"
+
+#. Label of the borgel_show_long_text (Check) field in DocType 'Material
+#. Request Item'
+#. Label of the borgel_show_long_text (Check) field in DocType 'Request for
+#. Quotation Item'
+#. Label of the borgel_show_long_text (Check) field in DocType 'Quotation Item'
+#. Label of the borgel_show_long_text (Check) field in DocType 'Supplier
+#. Label of the borgel_show_long_text (Check) field in DocType 'Sales Order
+#. Item'
+#. Label of the borgel_show_long_text (Check) field in DocType 'Purchase Order
+#: borgel_erp/fixtures/custom_field.json:1508
+msgid "Show Long Text in Print"
+msgstr "Langtext im Druck anzeigen"
+
+#. Option for the 'Cost Type' (Select) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:37
+msgid "Subcontracting"
+msgstr "Fremdleistung"
+
+#: borgel_erp/borgel_einkauf/purchasing.py:174
+#, python-brace-format
+msgid "Submit supplier quotation {0} before awarding it."
+msgstr "Buche das Lieferantenangebot {0}, bevor du es beauftragst."
+
+#. Label of the supplier (Link) field in DocType 'Borgel Cost Group Supplier'
+#. Label of a Link in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group_supplier/borgel_cost_group_supplier.json:17
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.js:51
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:38
+msgid "Supplier"
+msgstr "Lieferant"
+
+#. Label of a shortcut in the Borgel Einkauf Workspace
+#: borgel_erp/borgel_einkauf/workspace/borgel_einkauf/borgel_einkauf.json:94
+msgid "Supplier Quotation"
+msgstr "Lieferantenangebot"
+
+#: borgel_erp/borgel_einkauf/purchasing.py:180
+#, python-brace-format
+msgid "Supplier quotation {0} is already awarded in purchase order {1}."
+msgstr "Das Lieferantenangebot {0} ist bereits in Bestellung {1} beauftragt."
+
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.py:15
+#, python-brace-format
+msgid "Supplier {0} is listed more than once."
+msgstr "Lieferant {0} ist mehrfach eingetragen."
+
+#: borgel_erp/public/js/doctype/sales_order.js:34
+msgid "Suppliers (optional, overrides cost group)"
+msgstr "Lieferanten (optional, ersetzt die Kostengruppe)"
+
+#: borgel_erp/borgel_einkauf/purchasing.py:92
+msgid "Suppliers missing"
+msgstr "Lieferanten fehlen"
+
+#. Description of the 'Default Suppliers' (Table MultiSelect) field in DocType
+#. 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:62
+msgid "Suppliers that receive requests for quotation for this cost group by default."
+msgstr "Lieferanten, die für diese Kostengruppe standardmäßig Anfragen erhalten."
+
+#. Label of the surcharge_percent (Percent) field in DocType 'Borgel Cost
+#. Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:71
+msgid "Surcharge (%)"
+msgstr "Zuschlag (%)"
+
+#. Name of a role
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:98
+msgid "System Manager"
+msgstr "Systemmanager"
+
+#. Label of the title_en (Data) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:54
+msgid "Title (English)"
+msgstr "Bezeichnung (Englisch)"
+
+#. Label of the title_de (Data) field in DocType 'Borgel Cost Group'
+#: borgel_erp/borgel_einkauf/doctype/borgel_cost_group/borgel_cost_group.json:48
+msgid "Title (German)"
+msgstr "Bezeichnung (Deutsch)"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:44
+msgid "Total"
+msgstr "Summe"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:20
+#: borgel_erp/public/js/doctype/sales_order.js:49
+msgid "Unit"
+msgstr "Einheit"
+
+#: borgel_erp/borgel_einkauf/purchasing.py:87
+msgid "without cost group"
+msgstr "ohne Kostengruppe"
+
+#: borgel_erp/public/js/doctype/sales_order.js:80
+#, python-brace-format
+msgid "{0} requests for quotation created"
+msgstr "{0} Angebotsanfragen erstellt"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:27
+#, python-brace-format
+msgid "{0}: Total"
+msgstr "{0}: Gesamt"
+
+#: borgel_erp/borgel_einkauf/report/borgel_price_comparison/borgel_price_comparison.py:24
+#, python-brace-format
+msgid "{0}: Unit Price"
+msgstr "{0}: Einheitspreis"
+

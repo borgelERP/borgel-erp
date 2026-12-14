@@ -1,33 +1,40 @@
-### Borgel ERP
+# Borgel ERP
 
-Borgel-spezifische Erweiterungen für ERPNext: Einkauf aus Kundenauftrag, Preisspiegel, Zweisprachigkeit, Theme
+Frappe Custom App für Borgel auf Basis von ERPNext v16. Keine Änderungen am Frappe- oder ERPNext-Core.
 
-### Installation
+## Phase 1 (Stand 14.12.2026)
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+| Funktion | Umsetzung |
+| --- | --- |
+| Kostengruppen (DE/EN-Bezeichnung, Kostenart, Zuschlag, Standardlieferanten) | DocType `Borgel Cost Group` |
+| Ordnungszahl (OZ), Kostengruppe, Langtext-Schalter auf allen Positionen von Angebot bis Bestellung | Custom Fields (Fixtures) |
+| Angebotsanfragen aus dem Kundenauftrag, eine je Kostengruppe | `purchasing.make_rfqs_from_sales_order`, Button im Auftrag |
+| Preisspiegel mit Bestpreis je Position und Gesamt | Script Report `Borgel Price Comparison` |
+| Beauftragung: Bestellung aus gewähltem Lieferantenangebot | `purchasing.award_supplier_quotation` |
+| Kalkulationsnummer im Angebot (KALK-JJJJ-####), Projektnummer bei Auftrag, verknüpft | `borgel_erp/numbering.py`, doc_events |
+| Oberfläche DE/EN je Benutzer, Dokumente DE/EN je Kunde/Lieferant (Sprache Pflichtfeld) | `_()`/`__()`, `locale/de.po`, Property Setter |
+| Theme (ruhig, monochrom, Zahlen zuerst) | `public/css/borgel_theme.css` (nur CSS-Variablen) |
+| Arbeitsbereich „Borgel Einkauf" | Workspace |
+| Mustergesellschaft „Muster Fassadenbau GmbH" mit Musterdaten | `borgel_einkauf/demo.py` (nie auf Produktion) |
+
+## Installation
 
 ```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch N
-bench install-app borgel_erp
+bench get-app <repo-url> && bench --site <site> install-app borgel_erp
+bench --site <staging-site> execute borgel_erp.borgel_einkauf.demo.create   # optional, nur Staging
 ```
 
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+## Tests
 
 ```bash
-cd apps/borgel_erp
-pre-commit install
+bench --site <staging-site> set-config allow_tests true
+bench --site <staging-site> run-tests --module borgel_erp.borgel_einkauf.test_purchasing
+bench --site <staging-site> run-tests --module borgel_erp.borgel_erp.test_numbering
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+Reihenfolge für Produktion: Tests auf Staging grün, dann `bench --site <prod> migrate`.
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+## Übersetzungen
 
-### License
-
-mit
+Quelltexte sind Englisch, Deutsch steht in `borgel_erp/locale/de.po`.
+Neue Texte: `bench generate-pot-file --app borgel_erp && bench update-po-files --app borgel_erp --locale de`, übersetzen, `bench compile-po-to-mo --app borgel_erp`.

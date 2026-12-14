@@ -2,7 +2,7 @@ app_name = "borgel_erp"
 app_title = "Borgel ERP"
 app_publisher = "Borgel"
 app_description = "Borgel-spezifische Erweiterungen für ERPNext: Einkauf aus Kundenauftrag, Preisspiegel, Zweisprachigkeit, Theme"
-app_email = "it@borgel.com"
+app_email = ""
 app_license = "mit"
 
 # Apps
@@ -279,3 +279,35 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# ---------------------------------------------------------------------------
+# Borgel ERP
+# ---------------------------------------------------------------------------
+
+required_apps = ["erpnext"]
+
+# Theme: CSS variable overrides only, no core files touched.
+app_include_css = "/assets/borgel_erp/css/borgel_theme.css"
+
+doctype_js = {
+	"Sales Order": "public/js/doctype/sales_order.js",
+	"Request for Quotation": "public/js/doctype/request_for_quotation.js",
+}
+
+# Custom Fields and Property Setters of this app travel as fixtures.
+fixtures = [
+	{"dt": "Custom Field", "filters": [["module", "in", ["Borgel ERP", "Borgel Einkauf"]]]},
+	{"dt": "Property Setter", "filters": [["module", "in", ["Borgel ERP", "Borgel Einkauf"]]]},
+]
+
+# Calculation number (offer phase) and project number (from customer order), linked.
+doc_events = {
+	"Quotation": {
+		"before_insert": "borgel_erp.borgel_erp.numbering.quotation_before_insert",
+		"before_validate": "borgel_erp.borgel_erp.numbering.quotation_before_validate",
+	},
+	"Sales Order": {
+		"validate": "borgel_erp.borgel_erp.numbering.sales_order_validate",
+		"on_submit": "borgel_erp.borgel_erp.numbering.sales_order_on_submit",
+	},
+}

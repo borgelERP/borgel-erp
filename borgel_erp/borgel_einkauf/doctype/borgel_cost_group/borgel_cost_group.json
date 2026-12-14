@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "field:cost_group_no",
+ "creation": "2026-12-14 10:59:37.375962",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cost_group_no",
+  "cost_type",
+  "column_break_1",
+  "title_de",
+  "title_en",
+  "section_purchasing",
+  "default_suppliers",
+  "surcharge_percent",
+  "disabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "cost_group_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cost Group No.",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Material",
+   "fieldname": "cost_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Cost Type",
+   "options": "Material\nLabour\nEquipment\nSubcontracting\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "title_de",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title (German)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "title_en",
+   "fieldtype": "Data",
+   "label": "Title (English)"
+  },
+  {
+   "fieldname": "section_purchasing",
+   "fieldtype": "Section Break",
+   "label": "Purchasing"
+  },
+  {
+   "description": "Suppliers that receive requests for quotation for this cost group by default.",
+   "fieldname": "default_suppliers",
+   "fieldtype": "Table MultiSelect",
+   "label": "Default Suppliers",
+   "options": "Borgel Cost Group Supplier"
+  },
+  {
+   "fieldname": "surcharge_percent",
+   "fieldtype": "Percent",
+   "label": "Surcharge (%)"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-14 10:59:37.375962",
+ "modified_by": "Administrator",
+ "module": "Borgel Einkauf",
+ "name": "Borgel Cost Group",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Purchase User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "title_de,title_en,cost_type",
+ "show_title_field_in_link": 1,
+ "sort_field": "cost_group_no",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "title_de"
+}
