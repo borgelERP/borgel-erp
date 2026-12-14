@@ -41,6 +41,10 @@ sudo -u frappe -H bash -lc 'export PATH=/opt/node24/bin:$HOME/.local/bin:$PATH; 
 ln -sf /home/frappe/frappe-bench/config/supervisor.conf /etc/supervisor/conf.d/frappe-bench.conf
 ln -sf /home/frappe/frappe-bench/config/nginx.conf /etc/nginx/conf.d/frappe-bench.conf
 rm -f /etc/nginx/sites-enabled/default
+# bench's nginx config uses log format "main", which stock Ubuntu nginx does not define
+cat > /etc/nginx/conf.d/00-borgel-logformat.conf <<'CONF'
+log_format main '$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent"';
+CONF
 supervisorctl reread && supervisorctl update
 nginx -t && systemctl reload nginx
 echo "=== step 2 done: http://$SITE ==="
