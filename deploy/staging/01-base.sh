@@ -26,8 +26,7 @@ systemctl restart mariadb
 # Secrets stay on the VM, root-only
 SECRETS=/root/borgel-staging-secrets
 if [ ! -f "$SECRETS" ]; then
-	umask 077
-	printf 'DB_ROOT_PASSWORD=%s\nADMIN_PASSWORD=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 12)" > "$SECRETS"
+	(umask 077; printf 'DB_ROOT_PASSWORD=%s\nADMIN_PASSWORD=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 12)" > "$SECRETS")
 	. "$SECRETS"
 	mariadb -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}'; FLUSH PRIVILEGES;"
 fi
@@ -41,6 +40,7 @@ if [ ! -x /opt/node24/bin/node ]; then
 	grep " $F\$" SHASUMS256.txt | sha256sum -c -
 	mkdir -p /opt/node24 && tar -xJf "$F" -C /opt/node24 --strip-components=1
 fi
+chmod -R a+rX /opt/node24
 
 # frappe user with uv, Python 3.14, bench, yarn
 id frappe >/dev/null 2>&1 || useradd -m -s /bin/bash frappe
