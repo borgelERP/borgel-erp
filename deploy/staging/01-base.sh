@@ -45,6 +45,9 @@ chmod -R a+rX /opt/node24
 # frappe user with uv, Python 3.14, bench, yarn
 id frappe >/dev/null 2>&1 || useradd -m -s /bin/bash frappe
 chmod 755 /home/frappe
+# bench calls "sudo supervisorctl" during init and setup; allow only that command
+echo 'frappe ALL=(root) NOPASSWD: /usr/bin/supervisorctl' > /etc/sudoers.d/frappe-supervisor
+chmod 440 /etc/sudoers.d/frappe-supervisor
 sudo -u frappe -H bash -lc '
 	export PATH=/opt/node24/bin:$HOME/.local/bin:$PATH
 	command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
