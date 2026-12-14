@@ -7,9 +7,9 @@ exec > >(tee -a /var/log/borgel-staging-01.log) 2>&1
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq git curl xz-utils mariadb-server mariadb-client libmariadb-dev pkg-config \
+apt-get install -y -qq build-essential git curl xz-utils mariadb-server mariadb-client libmariadb-dev pkg-config \
 	redis-server nginx supervisor cron fontconfig xvfb chromium-browser >/dev/null || \
-apt-get install -y -qq git curl xz-utils mariadb-server mariadb-client libmariadb-dev pkg-config \
+apt-get install -y -qq build-essential git curl xz-utils mariadb-server mariadb-client libmariadb-dev pkg-config \
 	redis-server nginx supervisor cron fontconfig xvfb >/dev/null
 
 # MariaDB for Frappe
