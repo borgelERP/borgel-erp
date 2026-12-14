@@ -41,6 +41,7 @@ if [ ! -x /opt/node24/bin/node ]; then
 	mkdir -p /opt/node24 && tar -xJf "$F" -C /opt/node24 --strip-components=1
 fi
 chmod -R a+rX /opt/node24
+ln -sf /opt/node24/bin/node /usr/local/bin/node   # supervisor (socketio) needs node on the default PATH
 
 # frappe user with uv, Python 3.14, bench, yarn
 id frappe >/dev/null 2>&1 || useradd -m -s /bin/bash frappe
