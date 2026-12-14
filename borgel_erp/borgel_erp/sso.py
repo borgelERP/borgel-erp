@@ -6,6 +6,18 @@ Run once per site, as the frappe user, with the client secret in the environment
     BORGEL_SSO_CLIENT_SECRET=... bench --site <site> execute borgel_erp.borgel_erp.sso.configure \
         --kwargs '{"client_id": "<app id>", "tenant_id": "<tenant id>", "users": ["a@borgel.com"]}'
 
+Entra ID app registration (Cloud Shell, once per environment):
+
+    az ad app create --display-name "Borgel ERP <Env>" --sign-in-audience AzureADMyOrg \
+        --web-redirect-uris https://<host>/api/method/frappe.integrations.oauth2_logins.login_via_office365
+    az ad sp create --id <app id>
+    # delegated Graph scopes openid, profile, email, User.Read - without them Entra answers AADSTS650056
+    az ad app permission add --id <app id> --api 00000003-0000-0000-c000-000000000000 --api-permissions \
+        37f7f235-527c-4136-accd-4a02d197296e=Scope 14dad69e-099b-42c9-810b-d002981feec1=Scope \
+        64a6cdd6-aab1-4aaf-94b8-3cc8405e90d0=Scope e1fe6dd8-ba31-4d61-89e7-88639da4683d=Scope
+    az ad app permission grant --id <app id> --api 00000003-0000-0000-c000-000000000000 \
+        --scope "openid profile email User.Read"
+
 Design:
 - Token and authorize endpoints are tenant-specific, so only accounts of the own tenant can sign in
   (the app registration is single-tenant as well).
