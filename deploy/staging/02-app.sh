@@ -15,6 +15,8 @@ sudo -u frappe -H env SITE="$SITE" APP_SRC="$APP_SRC" DB_ROOT_PASSWORD="$DB_ROOT
 	cd ~
 	[ -d frappe-bench ] || bench init --frappe-branch version-16 --python "$(uv python find 3.14)" frappe-bench
 	cd frappe-bench
+	# use the system redis (systemd) instead of bench-managed redis processes
+	for k in redis_cache redis_queue redis_socketio; do bench set-config -g "$k" redis://127.0.0.1:6379; done
 	[ -d apps/erpnext ] || bench get-app --branch version-16 https://github.com/frappe/erpnext
 	[ -d apps/borgel_erp ] || bench get-app --branch main "$APP_SRC"
 	if [ ! -d "sites/$SITE" ]; then
