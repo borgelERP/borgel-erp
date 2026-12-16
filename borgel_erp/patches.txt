@@ -6,3 +6,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 borgel_erp.patches.v2.install_calculation
 borgel_erp.patches.v2.cost_groups_moss_accounts
+borgel_erp.patches.v2.surcharge_per_cost_group

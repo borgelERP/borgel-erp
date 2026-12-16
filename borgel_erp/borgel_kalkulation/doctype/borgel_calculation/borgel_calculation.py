@@ -2,11 +2,13 @@
 # For license information, please see license.txt
 
 """Calculation (Kalkulation): bill of quantities with groups and positions, cost lines per position
-by cost group, surcharges per cost type and measurement lines.
+by cost group, surcharges per cost group and measurement lines.
 
-Rules (from the Plancraft analysis):
-- Unit price = sum of cost lines + surcharge per cost type. Example: 43.60 cost with 25 % surcharge
-  gives 54.50.
+Rules (from the Plancraft analysis and Borgel's master data):
+- Unit price = sum of cost lines + surcharge of their cost group. Example: 43.60 cost with 25 %
+  surcharge gives 54.50.
+- Each cost group carries a default surcharge (master data, 25 %). The calculation lists every cost
+  group it uses with that default; a value overwritten there applies to this calculation only.
 - Price mode "Unit": cost lines are per unit of the position. "Total": cost lines cover the whole
   position; the unit price is the total divided by the quantity.
 - Measurement lines (description + formula) add up to the quantity of their position.
@@ -35,26 +37,17 @@ class BorgelCalculation(Document):
 	def onload(self):
 		self.set_onload("cost_groups", get_cost_group_grid())
 
-	def before_insert(self):
-		self.set_default_surcharges()
-
 	def validate(self):
 		self.set_language()
 		self.set_addendum_no()
 		self.set_position_keys()
+		self.set_surcharges()
 		self.calculate_measurements()
 		self.calculate_positions()
 		self.calculate_groups()
 		self.calculate_totals()
 
 	# --- setup -----------------------------------------------------------------------------------
-	def set_default_surcharges(self):
-		settings = frappe.get_cached_doc("Borgel Calculation Settings")
-		for key in COST_TYPES.values():
-			field = f"surcharge_{key}"
-			if self.get(field) in (None, ""):
-				self.set(field, settings.get(field) or 0)
-
 	def set_language(self):
 		"""Document language follows the customer; it can be changed afterwards."""
 		if self.customer and (self.is_new() or self.has_value_changed("customer")):
@@ -99,6 +92,36 @@ class BorgelCalculation(Document):
 					frappe.throw(_("Row {0} in {1} belongs to no position.").format(line.idx, _(self.meta.get_label(table))))
 				line.position_oz = position.oz
 
+	def set_surcharges(self):
+		"""One row per cost group in use, prefilled from the master data; overrides stay."""
+		used = list(dict.fromkeys(line.cost_group for line in self.costs if line.cost_group))
+		rows = {}
+		for row in self.surcharges:
+			if row.cost_group in rows:
+				frappe.throw(_("Cost group {0} is listed twice in the surcharges.").format(row.cost_group))
+			rows[row.cost_group] = row
+		for group in used:
+			if group not in rows:
+				rows[group] = self.append("surcharges", {"cost_group": group, "surcharge_percent": None})
+		keep = []
+		for row in self.surcharges:
+			master = frappe.get_cached_value(
+				"Borgel Cost Group", row.cost_group, ["surcharge_percent", "cost_type", "title_de"], as_dict=True
+			) or {}
+			row.default_percent = flt(master.get("surcharge_percent"))
+			row.cost_type = master.get("cost_type")
+			row.cost_group_title = master.get("title_de")
+			if row.surcharge_percent is None or row.surcharge_percent == "":
+				row.surcharge_percent = row.default_percent
+			# a group no longer used drops out unless its surcharge was changed on purpose
+			if row.cost_group in used or flt(row.surcharge_percent) != row.default_percent:
+				keep.append(row)
+		keep.sort(key=lambda r: r.cost_group)  # account order 3201 ... 3231
+		self.set("surcharges", keep)
+		for i, row in enumerate(self.surcharges, 1):
+			row.idx = i
+		self._surcharge = {row.cost_group: flt(row.surcharge_percent) for row in self.surcharges}
+
 	# --- calculation -----------------------------------------------------------------------------
 	def calculate_measurements(self):
 		quantities = {}
@@ -110,15 +133,13 @@ class BorgelCalculation(Document):
 			if row.from_measurement:
 				row.qty = flt(quantities[row.pos_id], 3)
 
-	def surcharge(self, cost_type: str) -> float:
-		return flt(self.get(f"surcharge_{COST_TYPES[cost_type]}"))
-
 	def calculate_positions(self):
 		costs_by_position = {}
 		for line in self.costs:
 			if not line.cost_type and line.cost_group:
 				line.cost_type = frappe.get_cached_value("Borgel Cost Group", line.cost_group, "cost_type")
 			line.amount = flt(flt(line.qty) * flt(line.rate), 2)
+			line.surcharge_percent = self._surcharge.get(line.cost_group, 0)
 			costs_by_position.setdefault(line.pos_id, []).append(line)
 
 		self._type_costs = {key: 0.0 for key in COST_TYPES.values()}
@@ -136,7 +157,7 @@ class BorgelCalculation(Document):
 				factor = qty if row.price_mode == "Unit" else 1
 				self._type_costs[COST_TYPES[line.cost_type]] += line.amount * factor
 				cost += line.amount
-				price += line.amount * (1 + self.surcharge(line.cost_type) / 100)
+				price += line.amount * (1 + line.surcharge_percent / 100)
 				by_group[line.cost_group] = by_group.get(line.cost_group, 0) + abs(line.amount)
 
 			if row.price_mode == "Total":
@@ -173,7 +194,7 @@ def get_cost_group_grid() -> list[dict]:
 	return frappe.get_all(
 		"Borgel Cost Group",
 		filters={"disabled": 0},
-		fields=["name", "cost_group_no", "cost_type", "title_de", "title_en"],
+		fields=["name", "cost_group_no", "cost_type", "title_de", "title_en", "surcharge_percent"],
 		order_by="cost_group_no asc",
 	)
 

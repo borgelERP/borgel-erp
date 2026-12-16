@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-12-16 17:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cost_group",
+  "cost_group_title",
+  "cost_type",
+  "default_percent",
+  "surcharge_percent"
+ ],
+ "fields": [
+  {
+   "fieldname": "cost_group",
+   "fieldtype": "Link",
+   "label": "Cost Group",
+   "options": "Borgel Cost Group",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "cost_group_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "fetch_from": "cost_group.title_de",
+   "read_only": 1,
+   "in_list_view": 0,
+   "columns": 3
+  },
+  {
+   "fieldname": "cost_type",
+   "fieldtype": "Select",
+   "label": "Cost Type",
+   "options": "Material\nLabour\nEquipment\nSubcontracting\nOther",
+   "fetch_from": "cost_group.cost_type",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "default_percent",
+   "fieldtype": "Percent",
+   "label": "Default (%)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Surcharge from the cost group master data"
+  },
+  {
+   "fieldname": "surcharge_percent",
+   "fieldtype": "Percent",
+   "label": "Surcharge (%)",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "istable": 1,
+ "editable_grid": 1,
+ "links": [],
+ "modified": "2026-12-16 17:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Borgel Kalkulation",
+ "name": "Borgel Calculation Surcharge",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

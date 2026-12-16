@@ -114,8 +114,10 @@ def _calculation_demo(company, customer, main_order, items):
 
 	def calc(title, positions, **kw):
 		doc = frappe.new_doc("Borgel Calculation")
-		doc.update({"title": title, "company": company, "customer": customer, "surcharge_material": 25,
-			"surcharge_subcontracting": 15, "surcharge_equipment": 10, "surcharge_labour": 0, "surcharge_other": 10})
+		doc.update({"title": title, "company": company, "customer": customer})
+		# master data default is 25 %; this calculation prices installation, cranes and site setup lower
+		for group, percent in (("3205", 15), ("3223", 15), ("3218", 10), ("3217", 10), ("3202", 0), ("3204", 0)):
+			doc.append("surcharges", {"cost_group": group, "surcharge_percent": percent})
 		doc.update(kw)
 		for oz, text, qty, uom, mode, item, costs, measure in positions:
 			key = frappe.generate_hash(length=10)

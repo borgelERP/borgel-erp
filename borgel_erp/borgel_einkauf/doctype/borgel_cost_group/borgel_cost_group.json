@@ -10,12 +10,12 @@
  "field_order": [
   "cost_group_no",
   "cost_type",
+  "surcharge_percent",
   "column_break_1",
   "title_de",
   "title_en",
   "section_purchasing",
   "default_suppliers",
-  "surcharge_percent",
   "disabled"
  ],
  "fields": [
@@ -36,6 +36,14 @@
    "label": "Cost Type",
    "options": "Material\nLabour\nEquipment\nSubcontracting\nOther",
    "reqd": 1
+  },
+  {
+   "fieldname": "surcharge_percent",
+   "fieldtype": "Percent",
+   "label": "Calculation Surcharge (%)",
+   "default": "25",
+   "in_list_view": 1,
+   "description": "Default surcharge on cost lines of this group. Can be overwritten in each calculation."
   },
   {
    "fieldname": "column_break_1",
@@ -66,11 +74,6 @@
    "options": "Borgel Cost Group Supplier"
   },
   {
-   "fieldname": "surcharge_percent",
-   "fieldtype": "Percent",
-   "label": "Surcharge (%)"
-  },
-  {
    "default": "0",
    "fieldname": "disabled",
    "fieldtype": "Check",
@@ -81,7 +84,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-14 10:59:37.375962",
+ "modified": "2026-12-16 17:30:00.000000",
  "modified_by": "Administrator",
  "module": "Borgel Einkauf",
  "name": "Borgel Cost Group",

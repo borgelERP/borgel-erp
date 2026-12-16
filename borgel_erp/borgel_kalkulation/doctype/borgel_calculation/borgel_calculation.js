@@ -83,12 +83,15 @@ const borgel_calc = {
 	cost_dialog(frm, position) {
 		const grid = (frm.doc.__onload && frm.doc.__onload.cost_groups) || [];
 		const existing = (frm.doc.costs || []).filter((c) => c.pos_id === position.pos_id);
+		const override = {};
+		(frm.doc.surcharges || []).forEach((s) => (override[s.cost_group] = s.surcharge_percent));
 		const data = grid.map((g) => {
 			const line = existing.find((c) => c.cost_group === g.name) || {};
 			return {
 				cost_group: g.name,
 				title: borgel_calc.title(g),
 				cost_type: __(g.cost_type),
+				surcharge: g.name in override ? override[g.name] : g.surcharge_percent,
 				description: line.description || "",
 				qty: line.qty === undefined ? 1 : line.qty,
 				uom: line.uom || position.uom,
@@ -110,7 +113,9 @@ const borgel_calc = {
 						position.price_mode === "Total"
 							? __("Price mode Total: amounts cover the whole position.")
 							: __("Price mode Unit: amounts are per unit of the position.")
-					} ${__("Lines with a purchase rate of 0 are not saved.")}</p>`,
+					} ${__("Lines with a purchase rate of 0 are not saved.")} ${__(
+						"Surcharges come from the cost group and can be overwritten for this calculation under Surcharges by Cost Group."
+					)}</p>`,
 				},
 				{
 					fieldname: "lines",
@@ -127,6 +132,7 @@ const borgel_calc = {
 						{ fieldname: "qty", label: __("Quantity"), fieldtype: "Float", in_list_view: 1, columns: 1 },
 						{ fieldname: "uom", label: __("Unit"), fieldtype: "Link", options: "UOM", in_list_view: 1, columns: 1 },
 						{ fieldname: "rate", label: __("Purchase Rate"), fieldtype: "Currency", in_list_view: 1, columns: 2 },
+						{ fieldname: "surcharge", label: __("Surcharge (%)"), fieldtype: "Percent", read_only: 1, in_list_view: 1, columns: 1 },
 					],
 				},
 			],

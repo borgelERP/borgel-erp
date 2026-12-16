@@ -8,7 +8,6 @@
   "surcharge_material",
   "surcharge_labour",
   "surcharge_equipment",
-  "column_break_s",
   "surcharge_subcontracting",
   "surcharge_other",
   "section_items",
@@ -19,36 +18,38 @@
    "fieldname": "section_surcharges",
    "fieldtype": "Section Break",
    "label": "Default Surcharges",
-   "description": "Used for new calculations only. Existing calculations keep their surcharges."
+   "description": "Used for new calculations only. Existing calculations keep their surcharges.",
+   "hidden": 1
   },
   {
    "fieldname": "surcharge_material",
    "fieldtype": "Percent",
-   "label": "Material Surcharge (%)"
+   "label": "Material Surcharge (%)",
+   "hidden": 1
   },
   {
    "fieldname": "surcharge_labour",
    "fieldtype": "Percent",
-   "label": "Labour Surcharge (%)"
+   "label": "Labour Surcharge (%)",
+   "hidden": 1
   },
   {
    "fieldname": "surcharge_equipment",
    "fieldtype": "Percent",
-   "label": "Equipment Surcharge (%)"
-  },
-  {
-   "fieldname": "column_break_s",
-   "fieldtype": "Column Break"
+   "label": "Equipment Surcharge (%)",
+   "hidden": 1
   },
   {
    "fieldname": "surcharge_subcontracting",
    "fieldtype": "Percent",
-   "label": "Subcontracting Surcharge (%)"
+   "label": "Subcontracting Surcharge (%)",
+   "hidden": 1
   },
   {
    "fieldname": "surcharge_other",
    "fieldtype": "Percent",
-   "label": "Other Surcharge (%)"
+   "label": "Other Surcharge (%)",
+   "hidden": 1
   },
   {
    "fieldname": "section_items",
@@ -63,7 +64,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-14 12:00:00.000000",
+ "modified": "2026-12-16 17:45:00.000000",
  "modified_by": "Administrator",
  "module": "Borgel Kalkulation",
  "name": "Borgel Calculation Settings",

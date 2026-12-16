@@ -68,8 +68,7 @@ class TestCalculation(IntegrationTestCase):
 			 {"oz": "5.1", "short_text": "Trapezprofil", "qty": 10, "uom": "Nos", "key": "p1"}],
 			costs=[{"pos_id": "p1", "cost_group": "3206", "qty": 1, "rate": 30},
 			       {"pos_id": "p1", "cost_group": "3214", "qty": 1, "rate": 13.6}],
-			surcharge_material=25,
-		)
+		)  # both groups use the master data default of 25 %
 		doc.insert()
 		pos = doc.positions[1]
 		self.assertEqual(pos.unit_cost, 43.6)
@@ -83,20 +82,47 @@ class TestCalculation(IntegrationTestCase):
 		self.assertEqual(doc.margin_percent, 20)
 		self.assertTrue(doc.name.startswith("KALK-"))
 
-	def test_surcharge_per_cost_type_and_total_mode(self):
+	def test_surcharge_overridden_per_cost_group_and_total_mode(self):
 		doc = _calc(
 			[{"oz": "1", "short_text": "Montage pauschal", "qty": 4, "uom": "Nos", "price_mode": "Total", "key": "t"}],
-			costs=[{"pos_id": "t", "cost_group": "3205", "qty": 1, "rate": 1000},   # subcontracting +10 %
-			       {"pos_id": "t", "cost_group": "3218", "qty": 2, "rate": 500}],   # equipment +0 %
-			surcharge_subcontracting=10,
-			surcharge_equipment=0,
+			costs=[{"pos_id": "t", "cost_group": "3205", "qty": 1, "rate": 1000},   # overridden: +10 %
+			       {"pos_id": "t", "cost_group": "3218", "qty": 2, "rate": 500}],   # overridden: +0 %
+			surcharges=[{"cost_group": "3205", "surcharge_percent": 10},
+			            {"cost_group": "3218", "surcharge_percent": 0}],
 		)
 		doc.insert()
+		self.assertEqual([(r.cost_group, r.default_percent, r.surcharge_percent) for r in doc.surcharges],
+		                 [("3205", 25, 10), ("3218", 25, 0)])
+		self.assertEqual([c.surcharge_percent for c in doc.costs], [10, 0])
 		pos = doc.positions[0]
 		self.assertEqual(pos.amount, 2100)
 		self.assertEqual(pos.unit_price, 525)
 		self.assertEqual(doc.total_subcontracting, 1000)
 		self.assertEqual(doc.total_equipment, 1000)
+
+	def test_surcharge_defaults_from_master_data(self):
+		self.assertEqual(frappe.db.get_value("Borgel Cost Group", "3209", "surcharge_percent"), 25)
+		frappe.db.set_value("Borgel Cost Group", "3213", "surcharge_percent", 30)
+		frappe.clear_document_cache("Borgel Cost Group", "3213")
+		doc = _calc(
+			[{"oz": "1", "short_text": "Wand", "qty": 1, "uom": "Nos", "key": "w"}],
+			costs=[{"pos_id": "w", "cost_group": "3209", "rate": 100}, {"pos_id": "w", "cost_group": "3213", "rate": 10}],
+		)
+		doc.insert()
+		self.assertEqual({r.cost_group: r.surcharge_percent for r in doc.surcharges}, {"3209": 25, "3213": 30})
+		self.assertEqual(doc.positions[0].unit_price, 138)  # 100 * 1.25 + 10 * 1.30
+
+		# override for this calculation only; master data stays
+		doc.surcharges[0].surcharge_percent = 40
+		doc.save()
+		self.assertEqual(doc.positions[0].unit_price, 153)
+		self.assertEqual(frappe.db.get_value("Borgel Cost Group", "3209", "surcharge_percent"), 25)
+
+		# a group no longer used drops out unless it was overridden
+		doc.costs = [c for c in doc.costs if c.cost_group == "3209"]
+		doc.save()
+		self.assertEqual([r.cost_group for r in doc.surcharges], ["3209"])
+		frappe.db.set_value("Borgel Cost Group", "3213", "surcharge_percent", 25)
 
 	def test_measurement_sets_quantity(self):
 		doc = _calc(
@@ -109,7 +135,7 @@ class TestCalculation(IntegrationTestCase):
 		self.assertEqual(doc.measurements[0].result, 31)
 		self.assertEqual(doc.positions[0].qty, 23)
 		self.assertTrue(doc.positions[0].from_measurement)
-		self.assertEqual(doc.positions[0].amount, 230)
+		self.assertEqual(doc.positions[0].amount, 287.5)  # 23 x 10 + 25 % default surcharge
 
 	def test_formula_rejects_code(self):
 		self.assertEqual(evaluate("10/4"), 2.5)
@@ -132,7 +158,7 @@ class TestCalculation(IntegrationTestCase):
 			  "uom": "Nos", "key": "s"},
 			 {"oz": "2.2", "short_text": "Kantteil", "qty": 10, "uom": "Nos", "key": "k"}],
 			costs=[{"pos_id": "s", "cost_group": "3209", "rate": 40}, {"pos_id": "k", "cost_group": "3213", "rate": 8}],
-			customer=customer, surcharge_material=25,
+			customer=customer,
 		)
 		doc.insert()
 		name = make_quotation(doc.name)
